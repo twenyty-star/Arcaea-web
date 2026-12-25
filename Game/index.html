@@ -5,19 +5,22 @@
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>Arcaea · 本地曲库</title>
     <!-- 下载样式立即生效，其他样式由 downloads.js 在资源就绪后启用。 -->
-    <style>
-      html.booting {
-        background: #302848;
-      }
-      html.booting body {
-        visibility: hidden;
-        background: transparent;
-      }
-    </style>
-    <link rel="stylesheet" href="download.css?v=recall1" />
-    <link rel="stylesheet" data-game-style media="not all" href="style.css?v=recall2" />
-    <link rel="stylesheet" data-game-style media="not all" href="opening.css" />
-    <link rel="stylesheet" data-game-style media="not all" href="partners.css" />
+    <link rel="stylesheet" href="css/download.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/base.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/screens.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/menu-layout.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/packs.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/header.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/settings.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/selection.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/transitions.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/play.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/library.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/home.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/results.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/responsive.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/opening.css?v=records4" />
+    <link rel="stylesheet" data-game-style media="not all" href="css/partners.css?v=records4" />
   </head>
   <body style="margin:0">
     <dialog id="resource-loader" open aria-labelledby="dl-heading">
@@ -53,15 +56,24 @@
       </div>
     </dialog>
     <canvas id="stage"></canvas>
+    <!-- 各界面共用的玩家信息与暂停按钮。 -->
     <header>
-      <button id="back">‹ 返回选曲</button>
-      <span>空 轨 <small> / RHYTHM EXPERIENCE</small></span>
-      <button id="pause">暂停 II</button>
+      <span id="pagetitle">Arcaea</span>
+      <span>
+        <span>本地玩家</span>
+        <button id="avatar" aria-label="更换头像" title="更换头像">
+          <img alt="" /><span id="player-score" aria-label="潜力值"></span>
+        </button>
+        <button id="options2">设定</button>
+        <span>残片</span><b class="currency"></b>
+        <span>记忆源点</span><b class="currency memory"></b>
+        <button id="pause">暂停 II</button>
+      </span>
     </header>
+    <!-- 选曲页的曲绘、难度和列表由 ui/library.js 根据当前选择填入。 -->
     <main id="menu" hidden>
-      <div class="eyebrow">LOCAL COLLECTION / 离线曲库</div>
-      <h1>让节奏，<br />穿过指尖。</h1>
-      <p>四条轨道，指尖节奏。<br />在光与声音交汇的瞬间落下。</p>
+      <div class="eyebrow">ARCAEA / SONG SELECT</div>
+      <h1>选择一首歌曲</h1>
       <div class="song">
         <img alt="" />
         <div>
@@ -69,17 +81,30 @@
           <h2>Brand new world</h2>
         </div>
       </div>
-      <div class="levels">
-        <button data-level="0" class="selected">PAST <b>2</b></button>
-        <button data-level="1">PRESENT <b>4</b></button>
-        <button data-level="2">FUTURE <b>7+</b></button>
+      <!-- 背景跟随当前歌曲，按钮数量由歌曲的难度列表决定。 -->
+      <div class="song-scene" aria-hidden="true">
+        <img id="song-scenery" alt="" />
+        <img id="song-tint" alt="" />
       </div>
+      <div class="levels" role="group" aria-label="谱面难度"></div>
+      <button id="pack-link" aria-label="返回曲包">
+        <div><small></small><strong></strong></div>
+      </button>
       <button id="start" class="primary">开始演奏 <span>ENTER</span></button>
+      <div id="collection">
+        <select id="pack" hidden>
+          <option value="all">全部</option>
+          <option value="playable">可演奏歌曲</option>
+        </select>
+        <div id="songlist"></div>
+      </div>
     </main>
     <aside id="hud" hidden>
       <div>
+        <img id="playing-cover" alt="" />
         <small id="difficulty">PAST 2</small>
         <h3>Brand new world</h3>
+        <small id="playing-artist"></small>
       </div>
       <div class="score">
         <small>SCORE</small>
@@ -109,7 +134,75 @@
       <span>HEADPHONES RECOMMENDED</span>
       <span>键盘 / 触摸支持 · 私人本地版本</span>
     </footer>
-    <script src="resource-index.js?v=clips1"></script>
-    <script src="downloads.js?v=recall2"></script>
+
+    <!-- 主菜单。轮播与背景选择由 ui/home.js 控制。 -->
+    <section id="home">
+      <div class="home-links">
+        <button id="openlibrary">开始游戏</button>
+        <button data-panel="故事模式">故事模式</button>
+        <button data-panel="段位挑战">段位挑战</button>
+        <button class="world-entry" data-panel="World"><span>World<small>▼</small></span></button>
+        <button id="homeoptions">其他</button>
+        <button class="globe-entry" aria-label="曲包列表">·· ◎ ··</button>
+      </div>
+      <img class="partner" alt="" />
+      <div class="updates-carousel">
+        <button class="previous" aria-label="上一首"></button>
+        <button class="cover"><img alt="" /></button>
+        <button class="next" aria-label="下一首"></button>
+      </div>
+      <button id="scenery-toggle" aria-label="更换主页背景" aria-expanded="false">⇄</button>
+      <section id="scenery-picker" aria-label="选择背景">
+        <div class="scenery-heading">Select Scenery · 选择背景 <button aria-label="关闭背景选择">×</button></div>
+        <div class="scenery-list"></div>
+      </section>
+    </section>
+
+    <!-- 曲包列表和逐层返回按钮。 -->
+    <section id="pack-view" hidden>
+      <div class="pack-cards" role="group" aria-label="曲包列表"></div>
+    </section>
+    <button id="navhome">返回</button>
+
+    <!-- 搭档头像按存档和配置生成，预览图保留完整的形态编号。 -->
+    <dialog id="avatar-picker">
+      <button id="close-avatar" aria-label="关闭"></button>
+      <input id="partner-search" placeholder="搜索搭档" aria-label="搜索搭档" />
+      <div class="avatar-grid"></div>
+      <img id="partner-preview" alt="搭档立绘" />
+      <div class="partner-name"><strong></strong><small></small></div>
+      <section class="partner-skill"><span></span><small></small></section>
+    </dialog>
+    <dialog id="resource-info"><h2></h2><p></p><button>好的</button></dialog>
+    <dialog id="game-settings" aria-label="设置">
+      <div class="settings-title">设置</div>
+      <nav aria-label="设置分类">
+        <button>玩法</button>
+        <button>音频</button>
+        <button>键位</button>
+      </nav>
+      <section>
+        <div class="markers"></div>
+        <div class="options-grid"></div>
+        <!-- 键位只在设置里编辑，关闭弹窗后恢复正常演奏输入。 -->
+        <div class="key-editor" hidden>
+          <div class="key-slots"></div>
+          <div class="key-board"></div>
+          <output aria-live="polite"></output>
+          <button class="key-reset">恢复默认</button>
+        </div>
+        <div class="page-controls">
+          <button aria-label="上一页">◂</button>
+          <button aria-label="下一页">▸</button>
+        </div>
+        <button class="settings-done">完成</button>
+      </section>
+    </dialog>
+
+    <!-- 加载清单和基础工具后，由 boot.js 按顺序装配各功能。 -->
+    <script src="js/generated/resource-index.js?v=clips1"></script>
+    <script src="js/data/config.js?v=records4"></script>
+    <script src="js/resources/downloads.js?v=records4"></script>
+    <script src="js/boot.js?v=records4"></script>
   </body>
 </html>

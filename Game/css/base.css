@@ -1,0 +1,375 @@
+/* 基础层｜字体、舞台和通用控件。下方各场景会覆盖同名规则，调整时先查找最后生效的选择器。 */
+@font-face {
+  font-family: Exo;
+  src: url('../assets/Fonts/Exo-Regular.ttf');
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #151326;
+  color: #fff;
+  font:
+    16px Exo,
+    'Microsoft Yahei',
+    sans-serif;
+  overflow: hidden;
+}
+canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 4%;
+  border-bottom: 1px solid #ffffff22;
+  z-index: 3;
+  letter-spacing: 3px;
+}
+header small {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #cac4dc;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+  color: inherit;
+  background: #ffffff0b;
+  border: 1px solid #ffffff30;
+  padding: 12px 22px;
+  transition: 0.2s;
+}
+button:hover {
+  background: #ffffff25;
+  border-color: #e8c2ff;
+}
+header button {
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+main {
+  position: absolute;
+  left: 7%;
+  top: 14%;
+  width: 450px;
+  max-width: 85vw;
+}
+.eyebrow {
+  font-size: 12px;
+  letter-spacing: 3px;
+  color: #d7b9e9;
+}
+h1 {
+  font-size: clamp(32px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 20px 0;
+}
+p {
+  line-height: 1.8;
+  color: #cdc6df;
+  font-size: 14px;
+}
+.song {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin: 22px 0;
+}
+.song img {
+  width: 90px;
+  height: 90px;
+  object-fit: cover;
+  box-shadow: 0 0 35px #d3adff33;
+}
+.song small,
+.song span {
+  font-size: 12px;
+  color: #c9bddc;
+}
+h2 {
+  font-size: 24px;
+  font-weight: 400;
+  margin: 9px 0;
+}
+.selected {
+  background: #b393ca55;
+  border-color: #d7b5eb;
+}
+.settings {
+  display: flex;
+  gap: 20px;
+  font-size: 12px;
+  margin: 18px 0;
+  color: #d9cde5;
+}
+.settings label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+input[type='range'] {
+  width: 95px;
+  accent-color: #d9a9ec;
+}
+input[type='number'] {
+  width: 55px;
+  background: #ffffff15;
+  color: white;
+  border: 1px solid #ffffff40;
+  padding: 6px;
+}
+.primary {
+  background: #e3c8ed;
+  color: #2d2039;
+  border: 0;
+  width: 100%;
+  padding: 17px;
+  letter-spacing: 3px;
+  box-shadow: 0 8px 40px #0003;
+}
+.primary:hover {
+  background: #f0dafa;
+}
+.primary span {
+  float: right;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.guide {
+  font-size: 12px;
+  color: #bbb1ce;
+  line-height: 2.5;
+  margin-top: 14px;
+}
+kbd {
+  border: 1px solid #ffffff33;
+  padding: 2px 6px;
+  margin: 2px;
+  font-family: inherit;
+}
+footer {
+  position: fixed;
+  bottom: 20px;
+  left: 4%;
+  right: 4%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #b8acc5;
+}
+#hud {
+  position: fixed;
+  inset: 100px 5% 70px;
+  pointer-events: none;
+}
+#hud h3 {
+  font-size: 20px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+#difficulty {
+  color: #c3dffc;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.score {
+  position: absolute;
+  right: 0;
+  top: 0;
+  text-align: right;
+}
+.score small {
+  display: block;
+  letter-spacing: 5px;
+  font-size: 12px;
+}
+.score strong {
+  font-size: 40px;
+  font-weight: 400;
+  display: block;
+}
+.score span {
+  color: #d2b9e4;
+}
+.gauge {
+  position: absolute;
+  right: 0;
+  top: 140px;
+  height: 220px;
+  width: 7px;
+  background: #ffffff20;
+}
+.gauge i {
+  position: absolute;
+  bottom: 0;
+  width: 7px;
+  height: 100%;
+  background: #c9a6e8;
+  box-shadow: 0 0 20px #c9a6e8;
+}
+.gauge span {
+  position: absolute;
+  top: -30px;
+  right: -5px;
+}
+#judge {
+  position: absolute;
+  top: 60%;
+  width: 100%;
+  text-align: center;
+  letter-spacing: 6px;
+  color: #ecd3ff;
+}
+#progress {
+  position: fixed;
+  top: 81px;
+  left: 0;
+  height: 2px;
+  background: #eac8ff;
+  width: 0;
+}
+.keys {
+  position: absolute;
+  bottom: 0;
+  left: 25%;
+  width: 50%;
+  display: flex;
+  justify-content: space-around;
+  color: #cfc2df55;
+}
+#overlay {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #211c33ed;
+  border: 1px solid #ae8bb977;
+  box-shadow: 0 20px 150px #0009;
+  padding: 42px;
+  min-width: 360px;
+  text-align: center;
+  z-index: 5;
+}
+#overlay button {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+}
+#overlay small {
+  font-size: 12px;
+  letter-spacing: 5px;
+  color: #d5abe8;
+}
+[hidden] {
+  display: none !important;
+}
+@media (max-height: 760px) {
+  main {
+    top: 12%;
+  }
+  h1 {
+    font-size: 40px;
+    margin: 16px 0;
+  }
+  main p {
+    display: none;
+  }
+  .song {
+    margin: 16px 0;
+  }
+  .guide {
+    margin-top: 8px;
+  }
+  footer {
+    bottom: 8px;
+  }
+}
+@media (max-width: 650px) {
+  header {
+    height: 65px;
+  }
+  header small {
+    display: none;
+  }
+  main {
+    top: 12%;
+    left: 7%;
+  }
+  h1 {
+    font-size: 34px;
+  }
+  .song img {
+    width: 70px;
+    height: 70px;
+  }
+  .score strong {
+    font-size: 27px;
+  }
+  #hud {
+    inset: 85px 5% 40px;
+  }
+  footer {
+    display: none;
+  }
+}
+
+/* 演奏时的通用顶栏与 HUD。 */
+body.playing header {
+  height: 64px;
+  background: #302540d9;
+}
+body.playing #hud {
+  inset: 88px 4% 50px;
+}
+body.playing .score {
+  background: linear-gradient(130deg, #352a49ee, #655172df);
+  padding: 12px 30px 16px;
+  min-width: 290px;
+  border-bottom: 3px solid #cfb2e1;
+}
+body.playing .score strong {
+  font-size: clamp(32px, 4vw, 64px);
+}
+body.playing #hud > div:first-child {
+  position: absolute;
+  right: 0;
+  top: 150px;
+  background: #3d304bdc;
+  padding: 12px 25px;
+  min-width: 290px;
+}
+body.playing .gauge {
+  left: 0;
+  right: auto;
+  top: 10px;
+  width: 14px;
+  height: 70%;
+  background: #2d284c;
+}
+body.playing .gauge i {
+  width: 14px;
+  background: repeating-linear-gradient(135deg, #64c9d2 0 3px, #398a9d 3px 6px);
+}
+body.playing #judge {
+  color: #9f28ba;
+  text-shadow: 0 0 6px white;
+}
+body.playing footer {
+  color: #51435f;
+}
+body.playing .keys {
+  color: #665275;
+}

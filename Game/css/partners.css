@@ -1,0 +1,155 @@
+/* 搭档选择弹窗。三个界面的立绘位置见 data/partner-layouts.json。 */
+#avatar-picker {
+  box-sizing: border-box;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(90deg, #101018ee, #17131bcc 48%, #302b32bf);
+  color: white;
+  box-shadow: none;
+}
+#close-avatar,
+#partner-search,
+.partner-name,
+.partner-skill {
+  position: absolute;
+  z-index: 2;
+}
+#close-avatar {
+  top: 5%;
+  left: 3%;
+  width: 4vw;
+  height: 8vh;
+  border: 0;
+  background: transparent url(../assets/layouts/character/v2.1/close-s.png) center/contain
+    no-repeat;
+}
+#partner-search {
+  top: 6%;
+  left: 10%;
+  width: 20%;
+  height: 6vh;
+  border: 0;
+  background: transparent url(../assets/layouts/character/v2.1/search-bar.png) center/100% 100%
+    no-repeat;
+  color: white;
+  text-align: center;
+  font: inherit;
+}
+
+/* 头像按两行五格交错排列，搜索后由 menu.js 重新计算每个可见头像的行列。 */
+#avatar-picker .avatar-grid {
+  --tile: min(10.6vw, 22vh);
+  display: grid;
+  left: 7%;
+  right: auto;
+  top: 16%;
+  bottom: 0;
+  width: calc(var(--tile) * 3);
+  grid-template-columns: repeat(6, calc(var(--tile) / 2));
+  grid-auto-rows: calc(var(--tile) * 0.51);
+  gap: 0;
+  padding: 2vh 0 calc(var(--tile) / 2);
+  align-content: start;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  cursor: grab;
+  mask-image: linear-gradient(transparent, #000 5%, #000 96%, transparent);
+}
+.avatar-grid:active {
+  cursor: grabbing;
+}
+.avatar-grid::-webkit-scrollbar {
+  display: none;
+}
+#avatar-picker .avatar-grid button {
+  width: 100%;
+  height: var(--tile);
+  padding: 0;
+  border: none;
+  background: #b7a8bd;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  position: relative;
+  cursor: inherit;
+  opacity: 0.77;
+}
+#avatar-picker .avatar-grid button.selected {
+  opacity: 1;
+  background: #c8eeff;
+}
+.avatar-grid button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(../assets/layouts/character/v2.1/partner-border.png) center/contain no-repeat;
+}
+.avatar-grid button.selected:after {
+  background-image: url(../assets/layouts/character/v2.1/partner-border-sel.png);
+}
+#avatar-picker .avatar-grid img {
+  width: 96%;
+  height: 96%;
+  object-fit: cover;
+  margin: 2%;
+  clip-path: inherit;
+}
+#avatar-picker #partner-preview {
+  bottom: auto;
+  width: 67%;
+  height: 155%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* 右侧搭档资料、技能说明与预览立绘。 */
+.partner-name {
+  right: 0;
+  top: 6%;
+  min-width: 22%;
+  padding: 1vh 3vw;
+  text-align: right;
+  background: url(../assets/layouts/character/v2.1/name-backing.png) center/100% 100% no-repeat;
+  text-shadow: 0 1px 4px black;
+}
+.partner-name strong,
+.partner-name small,
+.partner-skill small {
+  display: block;
+}
+.partner-name strong {
+  font-size: 4.9vh;
+}
+.partner-name small {
+  font-size: 1.9vh;
+}
+.partner-skill {
+  left: 50%;
+  bottom: 3%;
+  width: 36%;
+  min-height: 16%;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  gap: 1.3vh;
+  text-align: center;
+  padding: 2vh 3vw;
+  background: url(../assets/layouts/character/v2.1/skill-container.png) center/100% 100% no-repeat;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  font-size: 2.2vh;
+}
+.partner-skill small {
+  font-size: 1.7vh;
+}
+#avatar-picker #partner-preview {
+  width: 83%;
+  height: 186%;
+}
+#close-avatar {
+  box-shadow: none;
+  border-radius: 0;
+  outline-offset: 4px;
+}
+#partner-search::placeholder {
+  color: #ddd;
+}

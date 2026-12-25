@@ -1,0 +1,306 @@
+/* 选曲页｜难度按钮、曲绘与选中态。可演奏歌曲通过曲绘触发隐藏的开始按钮。 */
+#menu #start,
+#menu > .eyebrow {
+  display: none;
+}
+/* 两层底图都只在选歌页可见。底图延迟时仍能看到原有的浅色场景。 */
+#menu {
+  isolation: isolate;
+}
+#menu .song-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.song-scene img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 320ms ease-out;
+}
+#song-scenery.ready {
+  opacity: 0.65;
+}
+#song-tint {
+  /* 先缩小再模糊，避免在高分辨率屏幕上处理整张大图。 */
+  width: 25%;
+  height: 25%;
+  left: 37.5%;
+  top: 37.5%;
+  transform: scale(4.6);
+  filter: blur(1.6vh) saturate(1.4);
+}
+#song-tint.ready {
+  opacity: 0.19;
+}
+
+/* 用同一个单位缩放整排按钮，三档和四档都会在最后一个按钮处收口。 */
+#menu .levels {
+  --tip: polygon(0 0, 95% 0, 100% 50%, 95% 100%, 0 100%);
+  font-size: min(1vh, 0.55vw);
+  position: absolute;
+  display: flex;
+  left: 0;
+  top: 1.6vh;
+  height: 11.6em;
+  padding: 0 3.5em 0 2.6em;
+  filter: drop-shadow(0 0.3em 0.35em #39274465);
+}
+.levels::before,
+.levels::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: var(--tip);
+  background: #fffc;
+  z-index: -1;
+}
+.levels::after {
+  inset: 0.24em 0.3em 0.24em 0;
+  background:
+    linear-gradient(transparent 65%, #271d3666 66%, #271d3633 95%, #41355388),
+    repeating-linear-gradient(120deg, #ffffff40 0 0.2em, transparent 0.3em 3em),
+    linear-gradient(115deg, #c0bec69c, #fcfcffe6, #aca6b4a8);
+}
+.levels [data-level="0"] { --accent: #259cb7; }
+.levels [data-level="1"] { --accent: #7fa031; }
+.levels [data-level="2"] { --accent: #982a6a; }
+.levels [data-level="3"] { --accent: #b41c36; }
+.levels [data-level="4"] { --accent: #73519d; }
+#menu .levels button {
+  position: relative;
+  width: 14.5em;
+  background: transparent;
+  border: none;
+  padding: 7.45em 0 0;
+  font-size: inherit;
+  color: white;
+  text-shadow: 0 0.16em 0.4em #180e27, 0 0 0.28em #180e27;
+  font-weight: bold;
+  isolation: isolate;
+}
+.levels button b {
+  display: block;
+  font-size: 2.14em;
+  line-height: 1.5;
+}
+/* 斜边只画在按钮上，实际点击区域互不重叠。 */
+.levels button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0 -1.6em 0 0;
+  background: white;
+  clip-path: polygon(81% 0, 83% 0, 100% 50%, 83% 100%, 81% 100%, 98% 50%);
+}
+.levels button:last-child::before {
+  display: none;
+}
+.levels button span {
+  position: absolute;
+  top: 0.23em;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.38em;
+  height: 2.38em;
+  font-size: 3.52em;
+  font-weight: normal;
+  text-shadow: 0 0.04em 0.14em #23142e;
+  z-index: -1;
+  transition: transform 160ms ease;
+}
+.levels button span::before {
+  content: '';
+  position: absolute;
+  inset: 14.6%;
+  transform: rotate(45deg);
+  z-index: -1;
+  background:
+    repeating-linear-gradient(90deg, #ffffff0f 0 1px, transparent 1px 0.15em),
+    linear-gradient(135deg, #20142e50, #ffffff2e 44%, transparent 45%, #10092080),
+    var(--accent);
+  box-shadow: inset 0 0 0.28em #20133299, 0 0 0.1em #342334;
+}
+.levels button.selected span {
+  transform: translateX(-50%) scale(1.14);
+}
+.levels button.selected span::before {
+  box-shadow: inset 0 0 0.24em #251b45, 0 0 0 0.055em white, 0 0 0.55em 0.1em var(--accent);
+}
+.levels button.selected::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 66% 0 0;
+  background: linear-gradient(90deg, transparent, var(--accent) 42% 58%, transparent);
+}
+.levels button:enabled:hover span {
+  filter: brightness(1.13);
+}
+.levels button:disabled {
+  opacity: 0.53;
+  filter: grayscale(0.8);
+  cursor: default;
+}
+
+/* 曲包入口显示筛选后的实际曲数，点击时复用左下角的返回转场。 */
+#pack-link {
+  color: white;
+  position: absolute;
+  left: 46%;
+  top: 5.4vh;
+  transform: translateX(-50%);
+  width: min(19vw, 39vh);
+  padding: 0.25vh;
+  border: none;
+  background: #fff;
+  --edge: polygon(5% 0, 95% 0, 100% 24%, 86% 100%, 14% 100%, 0 24%);
+  clip-path: var(--edge);
+  text-shadow: 0 0.2vh 0.4vh #2d2035;
+}
+#pack-link div {
+  clip-path: var(--edge);
+  background: linear-gradient(115deg, #4b314fee, #967497ee, #392944ed);
+  padding-bottom: 1.35vh;
+}
+#pack-link small,
+#pack-link strong {
+  display: block;
+  font-size: min(1.4vw, 2.65vh);
+  padding: 0.65vh 13% 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+#pack-link small {
+  background: #3025389e;
+  font-size: min(1.15vw, 2.1vh);
+  padding-bottom: 0.45vh;
+  letter-spacing: 0.08em;
+}
+#pack-link:hover {
+  filter: brightness(1.15);
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-scene img, .levels button span {
+    transition: none;
+  }
+}
+
+#collection {
+  padding-right: 0;
+}
+#songlist .songrow {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  clip-path: none;
+  overflow: visible;
+}
+#songlist .songrow img {
+  position: absolute;
+  left: 4%;
+  top: 8%;
+  width: 76%;
+  height: 84%;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 4% 100%, 0 70%);
+  object-fit: cover;
+}
+#songlist .songrow:after {
+  left: 18%;
+  background: url('../assets/img/songselect/1080/song_cell_right.png') left center/100% 100%
+    no-repeat;
+}
+#songlist .songrow.active:after {
+  background-image: url('../assets/img/songselect/1080/song_cell_right_selected.png');
+}
+#songlist .songrow.active {
+  box-shadow: none;
+}
+#songlist .songrow.active:before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background: url('../assets/layouts/1080/songselect/cell/song_cell_selected_piece.png') left
+    center/auto 100% no-repeat;
+}
+#songlist .rating-badge {
+  z-index: 1;
+  left: 4%;
+  top: 8%;
+  height: 60%;
+  width: 20%;
+  padding: 0;
+  background-size: 100% 100%;
+  text-shadow: 0 2px 2px black;
+}
+#songlist .songrow span {
+  left: 8%;
+  bottom: 8%;
+  max-width: 90%;
+  padding-left: 10%;
+  padding-right: 4%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: url('../assets/layouts/songselect/song_cell_name_underlay.png') center/100% 100%;
+  text-shadow: 0 1px 3px black;
+}
+#songlist .selected-art {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(12vh 0, 100% 0, 100% 100%, 7vh 100%, 6vh 70%);
+}
+#songlist .selected-art em {
+  position: absolute;
+  inset: 0;
+}
+#songlist .selected-art img {
+  /* 在裁剪后的曲绘上叠加暗色，覆盖斜边和名称栏。 */
+  filter: brightness(0.46);
+}
+#songlist .selected-art em::after {
+  content: '';
+  position: absolute;
+  left: calc(20.75% + 6.55vh);
+  top: 35%;
+  transform: translate(-50%, -50%);
+  width: min(15vh, 19%);
+  height: 52%;
+  background: url('../assets/layouts/songselect/start.png') center/contain no-repeat;
+}
+#navhome {
+  display: none;
+  position: fixed;
+  z-index: 25;
+  left: 0;
+  bottom: 0;
+  width: min(12vw, 26vh);
+  aspect-ratio: 324/102;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: 0 1% 0.9% 0;
+  color: #342439;
+  font: bold min(1.4vw, 3vh) sans-serif;
+  background: transparent url('../assets/layouts/1080/results/back.png') left top/100% 100%
+    no-repeat;
+  transform: none;
+}
+body:not(.playing):has(#menu:not([hidden]), #pack-view:not([hidden])) #navhome,
+body.settlement #navhome {
+  display: block;
+}
+#navhome:active {
+  background-image: url('../assets/layouts/1080/results/back_pressed.png');
+}
+.settlement #overlay #return {
+  display: none;
+}

@@ -1,0 +1,144 @@
+/* 开关门转场｜preparing 期间等待贴图解码，切换完画面后再添加 opening。 */
+dialog.song-intro[open] {
+  display: grid;
+  place-items: center;
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  color: white;
+  transition: none;
+  opacity: 1;
+  transform: none;
+}
+.song-intro::backdrop {
+  background: transparent;
+}
+.song-intro.preparing .intro-card {
+  display: none;
+}
+.song-intro .door {
+  max-width: none;
+  max-height: none;
+  pointer-events: none;
+  object-fit: fill;
+}
+.song-intro .fallback-panel {
+  background: linear-gradient(115deg, #aaa8bd, #625b7d 55%, #302944);
+}
+.song-intro .fallback-panel.left {
+  clip-path: polygon(0 0, 100% 0, 72% 100%, 0 100%);
+}
+.song-intro .door {
+  position: absolute;
+  top: 0;
+  height: 134%;
+  background-size: 100% 100%;
+  animation: door-close 0.52s cubic-bezier(0.2, 0.72, 0.23, 1) both;
+}
+.song-intro .left {
+  left: 0;
+  width: 95%;
+  --outside: -101%;
+}
+.song-intro .right {
+  right: 0;
+  width: 34%;
+  --outside: 101%;
+  z-index: -1;
+}
+.song-intro.opening .door {
+  animation: door-open 0.72s cubic-bezier(0.55, 0.02, 0.8, 0.52) both;
+}
+/* 连续返回时缩短开关门时间，不影响曲绘和结算展示。 */
+.song-intro.back-gate .door {
+  animation-duration: 0.32s;
+}
+.song-intro.back-gate.opening .door {
+  animation-duration: 0.4s;
+}
+@keyframes door-close {
+  from {
+    transform: translateX(var(--outside));
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes door-open {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(var(--outside));
+  }
+}
+.intro-card {
+  position: relative;
+  width: min(56vh, 44vw);
+  text-align: center;
+  color: white;
+  text-shadow: 0 1px 4px #252039;
+  animation: intro-appear 0.45s both;
+}
+.intro-card img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  box-shadow: 3px 4px 0 #889ca5;
+}
+.intro-card strong {
+  position: absolute;
+  top: 103%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85vw;
+  font-size: clamp(16px, 5.4vh, 56px);
+  font-weight: 400;
+}
+.intro-card aside {
+  position: absolute;
+  inset: 0 calc(100% + 2vw) 0 auto;
+  width: 24vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  text-align: right;
+  font-size: 2.8vh;
+}
+.intro-card small {
+  display: block;
+  font-size: 1.9vh;
+}
+@keyframes intro-appear {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+.song-intro.opening .intro-card {
+  animation: intro-fade 0.58s 0.12s both;
+}
+@keyframes intro-fade {
+  to {
+    opacity: 0;
+    transform: scale(1.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .song-intro .door,
+  .song-intro.opening .door,
+  .song-intro .intro-card,
+  .song-intro.opening .intro-card {
+    animation-duration: 0.1s;
+    animation-delay: 0s;
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "defaults": {
+    "home": {
+      "right": "calc(32vw - 127vh)",
+      "bottom": "-86%",
+      "margin-right": "3vw",
+      "margin-bottom": "4vh"
+    },
+    "selection": {
+      "left": "36%",
+      "top": "1%"
+    },
+    "result": {
+      "left": "86%",
+      "top": "6%"
+    },
+    "wideHikari": {
+      "left": "92%"
+    }
+  },
+  "partners": {
+    "0": {
+      "name": "光",
+      "home": {
+        "right": "calc(30vw - 127vh)",
+        "bottom": "-85%"
+      }
+    },
+    "1": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "5": {
+      "name": "光 & 对立",
+      "home": {
+        "right": "calc(30vw - 127vh)",
+        "bottom": "-66%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-30%"
+      }
+    },
+    "6": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "7": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "10": {
+      "name": "依莉丝",
+      "home": {
+        "right": "calc(24vw - 127vh)",
+        "bottom": "-90%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-2%"
+      }
+    },
+    "14": {
+      "name": "光",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "15": {
+      "name": "光",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "16": {
+      "name": "光",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "17": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "23": {
+      "name": "咲弥",
+      "home": {
+        "right": "calc(28vw - 127vh)",
+        "bottom": "-82%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      }
+    },
+    "31": {
+      "name": "光",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "32": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "35": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-64%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-20%"
+      }
+    },
+    "37": {
+      "name": "依莉丝",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "38": {
+      "name": "咲弥",
+      "home": {
+        "right": "calc(37vw - 127vh)",
+        "bottom": "-82%"
+      }
+    },
+    "47": {
+      "name": "奈美",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "48": {
+      "name": "咲弥 & 伊莉莎白",
+      "home": {
+        "right": "calc(25vw - 127vh)",
+        "bottom": "-84%"
+      }
+    },
+    "52": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-80%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "55": {
+      "name": "光",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-63%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "-10%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-17%"
+      }
+    },
+    "68": {
+      "name": "奈美",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-66%"
+      },
+      "result": {
+        "left": "78%",
+        "top": "-13%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-20%"
+      }
+    },
+    "69": {
+      "name": "Ilith & Ivy",
+      "home": {
+        "right": "calc(37vw - 127vh)",
+        "bottom": "-70%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-16%"
+      }
+    },
+    "72": {
+      "name": "洞烛",
+      "home": {
+        "right": "calc(35vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "78": {
+      "name": "哀寂",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-66%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-14%"
+      }
+    },
+    "82": {
+      "name": "赛润妮·雪儿",
+      "home": {
+        "right": "calc(37vw - 127vh)",
+        "bottom": "-66%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-15%"
+      }
+    },
+    "85": {
+      "name": "光 & 赛润妮·雪儿",
+      "home": {
+        "right": "calc(19vw - 127vh)",
+        "bottom": "-66%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "40%",
+        "top": "-10%"
+      }
+    },
+    "87": {
+      "name": "对立 & 菲尔",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-69%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "30%",
+        "top": "-11%"
+      }
+    },
+    "88": {
+      "name": "奈美 & 希依",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-71%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-17%"
+      }
+    },
+    "91": {
+      "name": "光 & 对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-83%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      }
+    },
+    "92": {
+      "name": "光 & 对立",
+      "home": {
+        "right": "calc(39vw - 127vh)",
+        "bottom": "-56%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-20%"
+      }
+    },
+    "96": {
+      "name": "白姬",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-72%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-10%"
+      }
+    },
+    "97": {
+      "name": "咲弥",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-85%"
+      }
+    },
+    "98": {
+      "name": "洞烛",
+      "home": {
+        "right": "calc(38vw - 127vh)",
+        "bottom": "-70%"
+      },
+      "result": {
+        "left": "78%",
+        "top": "-13%"
+      },
+      "selection": {
+        "left": "32%",
+        "top": "-10%"
+      }
+    },
+    "100": {
+      "name": "依莉丝",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "102": {
+      "name": "阿米娅",
+      "home": {
+        "right": "calc(39vw - 127vh)",
+        "bottom": "-70%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      }
+    },
+    "23u": {
+      "name": "咲弥",
+      "home": {
+        "right": "calc(25vw - 127vh)",
+        "bottom": "-90%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      }
+    },
+    "0u": {
+      "name": "光",
+      "home": {
+        "right": "calc(36vw - 127vh)",
+        "bottom": "-86%"
+      }
+    },
+    "0o": {
+      "name": "光",
+      "home": {
+        "right": "calc(28vw - 127vh)",
+        "bottom": "-88%"
+      }
+    },
+    "102u": {
+      "name": "阿米娅",
+      "home": {
+        "right": "calc(39vw - 127vh)",
+        "bottom": "-70%"
+      }
+    },
+    "82u": {
+      "name": "赛润妮·雪儿",
+      "home": {
+        "right": "calc(37vw - 127vh)",
+        "bottom": "-60%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-20%"
+      }
+    },
+    "1u": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "1o": {
+      "name": "对立",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-86%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "1%"
+      }
+    },
+    "10u": {
+      "name": "依莉丝",
+      "home": {
+        "right": "calc(32vw - 127vh)",
+        "bottom": "-72%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "36%",
+        "top": "-13%"
+      }
+    },
+    "71u": {
+      "name": "摩耶",
+      "home": {
+        "right": "calc(42vw - 127vh)",
+        "bottom": "-55%"
+      },
+      "result": {
+        "left": "86%",
+        "top": "6%"
+      },
+      "selection": {
+        "left": "20%",
+        "top": "-20%"
+      }
+    }
+  }
+}

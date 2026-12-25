@@ -1,0 +1,38 @@
+/* 窄屏适配与演奏界面微调。 */
+/* 在 16:9 屏幕下为轨道和技能横幅预留空间。 */
+@media (max-aspect-ratio: 19/10) {
+  body.playing .score {
+    top: 3%;
+    height: 12.3%;
+    padding: 0.8vh 0 0 6.25vw;
+  }
+  body.playing .score strong {
+    font-size: 4.35vw;
+  }
+  body.playing #progress {
+    top: 15%;
+  }
+  body.playing #hud > div:first-child {
+    top: 15.3%;
+    height: 16.4%;
+    min-height: 0;
+    padding: 4.6vh 1vw 0 12.9vw;
+  }
+  body.playing #playing-cover {
+    top: 3.1vh;
+    left: 4.9vw;
+    width: 7vw;
+    height: 7vw;
+  }
+  body.playing #difficulty {
+    font-size: 1.4vw;
+    color: white;
+    letter-spacing: 0;
+  }
+  body.playing #hud h3 {
+    font-size: 1.56vw;
+  }
+  body.playing #playing-artist {
+    font-size: 1.18vw;
+  }
+}

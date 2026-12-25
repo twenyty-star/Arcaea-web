@@ -1,0 +1,573 @@
+/* 曲包选择。卡面比例约为 1:2，左右留白让首尾两张也能回到正中。 */
+#pack-view {
+  position: fixed;
+  inset: 6vh 0 0;
+  z-index: 2;
+  color: white;
+  background:
+    linear-gradient(#050408d9, #0e0718b3 62%, #532873a8),
+    url('../assets/img/1080/bg_select_dark.jpg') center/cover;
+}
+.pack-cards {
+  --card: min(34vh, 19vw);
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 50vw 12vh;
+  --space: calc(var(--card) * 0.2);
+  gap: var(--space);
+  overflow-anchor: none;
+  overflow: auto hidden;
+  scrollbar-width: none;
+  user-select: none;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  cursor: grab;
+}
+.pack-cards::-webkit-scrollbar {
+  display: none;
+}
+.pack-cards > * {
+  flex: none;
+  translate: var(--pull, 0px) 0;
+}
+.pack-cards [data-pack] {
+  position: relative;
+  width: var(--card);
+  aspect-ratio: 1 / 2;
+  padding: 0;
+  border: none;
+  background: none;
+  color: white;
+  cursor: inherit;
+  font-size: calc(var(--card) * 0.1);
+  transition: filter 180ms, transform 180ms;
+  --edge: polygon(7% 0,93% 0,100% 6%,100% 90%,89% 100%,11% 100%,0 90%,0 6%);
+}
+/* 外框和内图分别裁切，让白线沿着上下斜边连续。发光留在未裁切的按钮上。 */
+.pack-frame, .pack-face {
+  position: absolute;
+  inset: 0;
+  background: #faf8ff;
+  clip-path: var(--edge);
+}
+.pack-face {
+  inset: 0.1em;
+  background: #2e223f;
+  text-shadow: 0 0.08em 0.25em #100a1f, 0 0 0.12em #191329;
+}
+.pack-frame img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 有些原图外带透明边和左右小箭头，取中间的卡面部分。 */
+.pack-face.cutout img {
+  object-fit: fill;
+  transform: scaleX(1.145);
+}
+.pack-frame strong, .pack-frame small {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 13.8%;
+  padding: 0 5%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(105deg, #261735e6, #221730a6);
+  font-weight: 500;
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+.pack-frame small {
+  top: 10%;
+  height: auto;
+  background: none;
+  font-size: 0.55em;
+}
+.pack-stats {
+  position: absolute;
+  top: 14%;
+  left: 0;
+  right: 0;
+  display: flex;
+  padding: 0.32em 0 1.05em;
+  background: linear-gradient(#21183099, #20153450 56%, transparent);
+}
+.pack-stats span {
+  width: 33.333%;
+  font-size: 0.53em;
+  font-weight: 600;
+}
+.pack-stats b {
+  display: block;
+  font-size: 1.68em;
+  line-height: 1.16;
+  margin-bottom: 0.1em;
+}
+.pack-cards .pack-shortcut {
+  width: calc(var(--card) * 0.86);
+  aspect-ratio: 0.81;
+  --edge: polygon(9% 0,91% 0,100% 9%,100% 74%,74% 100%,26% 100%,0 74%,0 9%);
+}
+.pack-shortcut strong {
+  height: 24%;
+  font-size: 0.82em;
+  background: linear-gradient(135deg, #292342, #553d64);
+}
+/* 标题占据小卡顶端，下面保留完整的方形曲绘。 */
+.pack-shortcut .pack-face img {
+  top: 22%;
+  height: 79%;
+}
+.pack-shortcut .pack-face.cutout img {
+  top: 5%;
+  height: 126%;
+}
+/* 组名竖排，旁边的小三角指向这一组的第一张卡。 */
+.pack-group {
+  position: relative;
+  width: 1.35em;
+  height: 12em;
+  font-size: calc(var(--card) * 0.1);
+  margin-inline: 0;
+  margin-left: -0.9em;
+  display: grid;
+  place-items: center;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 600;
+  text-shadow: 0 0 0.17em #080513, 0 0.06em 0.12em #080513;
+}
+.pack-group::before, .pack-group::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0 0,100% 5%,100% 95%,0 100%);
+  background: white;
+}
+.pack-group::after {
+  inset: 0.1em;
+  background: linear-gradient(#d9ddf244, #23152ebd, #3b285550), url('../assets/img/1080/bg_select_dark.jpg') center/cover;
+}
+.pack-group i {
+  position: absolute;
+  font-size: 0.75em;
+  font-style: normal;
+  writing-mode: horizontal-tb;
+  transform: rotate(180deg);
+}
+.pack-cards [data-pack][aria-current], .pack-cards [data-pack]:focus-visible {
+  filter: drop-shadow(0 0 0.32em white) drop-shadow(0 0 0.52em #e3cafa9c);
+}
+.pack-cards [data-pack][aria-current]::after {
+  content: '◆  上次选择  ◆';
+  position: absolute;
+  top: 103%;
+  left: 0;
+  width: 100%;
+  font-size: 0.65em;
+  letter-spacing: 0.12em;
+  text-shadow: 0 1px 3px #241431, 0 0 0.3em #100e20;
+}
+@media (hover: hover) {
+  .pack-cards [data-pack]:hover {
+    transform: translateY(-0.24em);
+    filter: drop-shadow(0 0 0.38em #fff);
+  }
+}
+@media (pointer: coarse) {
+  .pack-cards { scroll-snap-type: x proximity; }
+  .pack-cards button { scroll-snap-align: center; }
+}
+@media (max-aspect-ratio: 4/3) {
+  .pack-cards { --card: min(32vh, 40vw); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-cards [data-pack] { transition: none; }
+}
+
+/* 分类牌是独立按钮，折叠时不挤走自身，下一组向左补位。 */
+.pack-cards .pack-group {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: white;
+  cursor: pointer;
+  touch-action: pan-x;
+}
+.pack-group:hover, .pack-group:focus-visible {
+  filter: drop-shadow(0 0 0.3em #ede0ff);
+}
+.pack-group::before, .pack-group::after {
+  pointer-events: none;
+}
+.pack-group i {
+  /* 把三角两侧的空白也纳入触摸区域。 */
+  right: 100%;
+  width: 2.3em;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  transition: transform 220ms;
+}
+.pack-group[aria-expanded="false"] i {
+  transform: rotate(0deg);
+}
+.pack-group[aria-expanded="false"]::after {
+  background: linear-gradient(135deg, #492c60, #996da5, #462757);
+}
+/* 两侧各留半个间距放发光。右对齐使卡片向左滑入分类牌后方。 */
+.pack-members {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: var(--space);
+  width: calc((var(--card) + var(--space)) * var(--count));
+  margin-inline: calc(var(--space) * -0.5);
+  overflow: clip;
+  transition: width 320ms cubic-bezier(.25,.75,.2,1), visibility 320ms;
+}
+.pack-members > button {
+  flex: none;
+}
+.pack-members > button:last-child {
+  margin-right: calc(var(--space) * 0.5);
+}
+.pack-members[inert] {
+  width: 0;
+  visibility: hidden;
+}
+/* 收起后让下一块竖牌避开箭头的点击区。 */
+.pack-members[inert] + .pack-group {
+  margin-left: 0;
+}
+.pack-cards.restoring .pack-members {
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .pack-members, .pack-group i { transition: none; }
+}
+
+.collection-nav {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.collection-nav button {
+  padding: 5px 20px;
+  background: #54385b;
+  color: white;
+}
+.songrow {
+  height: 12.6vh;
+  margin-bottom: 4vh;
+}
+.songrow img {
+  opacity: 1;
+  width: 100%;
+  object-position: center;
+}
+.songrow:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 40%, #e4eced99 66%, #c1dae866);
+  pointer-events: none;
+}
+.songrow span {
+  z-index: 1;
+  bottom: 0;
+  left: 21%;
+  font-size: 1.6vw;
+}
+.songrow small {
+  display: none;
+}
+.rating-badge {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 75%;
+  width: 19%;
+  text-align: center;
+  padding-top: 5px;
+  background: linear-gradient(120deg, #c3239c, #582047);
+  font-size: 2.5vw;
+  font-weight: 400;
+  color: white;
+}
+#songlist {
+  height: calc(100% - 125px);
+}
+#menu .song img {
+  left: 25%;
+  height: 100%;
+  max-width: 75%;
+}
+#menu .song {
+  top: 23%;
+  height: 65%;
+}
+body.playing header {
+  background: none;
+  box-shadow: none;
+  border: 0;
+  height: 0;
+}
+body.playing header > * {
+  display: none !important;
+}
+body.playing header > span:last-child {
+  display: block !important;
+}
+body.playing header #pause {
+  display: block;
+  position: fixed;
+  top: 3%;
+  left: 6%;
+  background: #30213ce6;
+  color: white;
+  padding: 15px 30px;
+}
+body.playing #hud {
+  inset: 0;
+}
+body.playing .score {
+  right: 0;
+  top: 3.5%;
+  width: 30%;
+  padding: 12px 3vw;
+  background: linear-gradient(120deg, #332e4ce8, #56355cdb);
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+body.playing .score strong {
+  font-size: 4.6vw;
+  line-height: 1.15;
+}
+body.playing #hud > div:first-child {
+  right: 0;
+  top: 18%;
+  width: 30%;
+  min-height: 18%;
+  padding: 2vh 2vw 2vh 12vw;
+  background: #41304cd9;
+}
+#playing-cover {
+  position: absolute;
+  left: 4vw;
+  top: 3vh;
+  width: 6.5vw;
+  height: 6.5vw;
+  object-fit: cover;
+}
+body.playing #hud h3 {
+  font-size: 1.4vw;
+  margin: 1vh 0;
+}
+#playing-artist {
+  font-size: 1.2vw;
+}
+body.playing .gauge {
+  left: 2.5%;
+  top: 2%;
+  height: 65%;
+  width: 2.5%;
+  border: 4px solid #762b4a;
+}
+body.playing .gauge i {
+  width: 100%;
+}
+body.playing .gauge span {
+  top: 4px;
+  right: 0;
+  color: white;
+  text-shadow: 0 1px black;
+}
+body.playing #judge {
+  top: 73%;
+}
+body.playing .keys {
+  bottom: 2%;
+}
+body.playing #hud {
+  color: white;
+}
+body.playing header > span:last-child > * {
+  display: none !important;
+}
+body.playing header > span:last-child > #pause {
+  display: block !important;
+}
+body.playing .score strong {
+  color: white;
+  text-shadow: 0 3px 4px #100a24;
+}
+body.playing #hud h3,
+body.playing #playing-artist {
+  color: white;
+}
+#avatar {
+  position: relative;
+}
+#player-score {
+  position: absolute;
+  right: -15%;
+  bottom: 0;
+  background: linear-gradient(135deg, #25263e, #163c51);
+  border: 1px solid #d0eafb;
+  color: white;
+  font-size: clamp(9px, 1vw, 17px);
+  padding: 2px 7px;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px #251a35;
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: start;
+  gap: 12px;
+  width: 23%;
+  right: 3%;
+  top: 12%;
+  bottom: 3%;
+  touch-action: pan-y;
+  user-select: none;
+}
+.avatar-grid button {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  margin: 0;
+  background: transparent;
+}
+.avatar-grid button.selected {
+  background:
+    url('../assets/img/character_selected.png') center/contain no-repeat,
+    #6b688b55;
+}
+.avatar-grid img {
+  pointer-events: none;
+}
+.avatar-grid button {
+  border: 1px solid #dcd6ef66;
+}
+#auto-control {
+  position: absolute;
+  left: 39%;
+  bottom: 15%;
+  width: 23%;
+  text-align: center;
+  background: #ffffffcd;
+  border: 1px solid #a887af;
+  padding: 10px;
+  color: #513355;
+  z-index: 5;
+  cursor: pointer;
+}
+#auto-control input {
+  accent-color: #773b86;
+}
+#auto-control small {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+/* 顶栏图块占满整行高度。 */
+header > span:last-child {
+  gap: 0;
+  height: 100%;
+  align-items: stretch;
+}
+header > span:last-child > span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  letter-spacing: 0;
+}
+header #options2,
+header .currency {
+  height: 100%;
+  min-width: 6vw;
+  width: auto;
+  margin: 0;
+  padding: 0 1.8vw;
+  border: 0;
+  clip-path: none;
+  background: transparent url('../assets/layouts/1080/topbar/top_button.png') center/100% 100%
+    no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: clamp(12px, 1.3vw, 25px);
+}
+header #options2,
+header .currency.memory {
+  background-image: url('../assets/layouts/1080/topbar/top_button_settings.png');
+}
+#player-score {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 页面切换时分别控制旧画面离场、新画面入场。 */
+::view-transition-old(root) {
+  animation: scene-out 240ms ease both;
+}
+::view-transition-new(root) {
+  animation: scene-in 340ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes scene-out {
+  to {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateX(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#overlay:not([hidden]),
+#settlement-art,
+#hud:not([hidden]),
+#pack-view:not([hidden]) {
+  animation: scene-in 380ms ease both;
+}
+dialog {
+  transition:
+    opacity 0.22s,
+    transform 0.22s,
+    display 0.22s allow-discrete,
+    overlay 0.22s allow-discrete;
+  opacity: 0;
+  transform: translateY(12px);
+}
+dialog[open] {
+  opacity: 1;
+  transform: translateY(0);
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+  dialog {
+    transition: none;
+  }
+}

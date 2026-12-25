@@ -1,0 +1,390 @@
+/* 曲库工具栏｜筛选、排序、搜索与最高分。 */
+#collection #songlist {
+  height: 100%;
+}
+#filter-trigger {
+  position: absolute;
+  bottom: 0;
+  left: 18%;
+  width: max(22%, min(200px, 40vw));
+  height: 10vh;
+  background: transparent url('../assets/img/songselect/1080/songfilter-filter-button.png')
+    center/100% 100% no-repeat;
+  border: 0;
+  /* 两侧文字避开尖角，中间 30% 留给底图上的菱形筛选图标。 */
+  display: grid;
+  grid-template-columns: 26% 26%;
+  column-gap: 30%;
+  justify-content: center;
+  align-items: center;
+  container-type: inline-size;
+  color: white;
+  font-size: clamp(10px, 1.35vw, 24px);
+  padding: 0;
+}
+#filter-trigger span {
+  white-space: nowrap;
+  text-align: center;
+}
+#filter-trigger span:last-child {
+  /* “可演奏歌曲”共五个汉字，合计最多占按钮宽度的 25%。 */
+  font-size: min(1em, 5cqw);
+}
+#filter-panel {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 auto 0 5%;
+  margin: 0;
+  width: 47vw;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  padding: 0 2vw;
+  color: white;
+  border: 0;
+  background: transparent url('../assets/layouts/songselect/songfilter-tray-backing.png')
+    center/100% 100% no-repeat;
+  font-size: 1.5vw;
+}
+#filter-panel::backdrop {
+  background: #21192d30;
+}
+#filter-panel #search {
+  position: absolute;
+  top: 14%;
+  left: 19%;
+  width: 65%;
+  height: 6%;
+  background: transparent url('../assets/layouts/1080/songselect/songfilter-search-bar.png')
+    center/100% 100%;
+  color: white;
+  border: 0;
+  padding: 0 13% 0 6%;
+  box-sizing: border-box;
+  font: inherit;
+}
+.filter-head {
+  position: absolute;
+  top: 30%;
+  left: 4%;
+  width: 92%;
+  text-align: center;
+  background: #8b72934d;
+}
+#filter-panel section {
+  position: absolute;
+  inset: 36% 6% 22%;
+  display: flex;
+}
+#filter-panel section div {
+  width: 50%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-auto-rows: 32%;
+  align-items: center;
+}
+#filter-panel section div + div {
+  border-left: 1px solid #ffffff35;
+}
+#filter-panel button {
+  border: 0;
+  background: transparent url('../assets/layouts/songselect/songfilter-sort-icon-inactive.png')
+    center/100% 100% no-repeat;
+  color: white;
+  height: 8vh;
+  font: inherit;
+  padding: 0;
+}
+#filter-panel button[aria-pressed='true'] {
+  background-image: url('../assets/layouts/songselect/songfilter-sort-icon-active.png');
+}
+#filter-panel button:last-child:nth-child(3) {
+  grid-column: span 2;
+  width: 72%;
+  justify-self: center;
+}
+#filter-panel footer {
+  display: flex;
+  position: absolute;
+  inset: auto 12% 4%;
+  justify-content: space-around;
+  align-items: center;
+  pointer-events: auto;
+}
+#filter-panel footer button {
+  width: 29%;
+  background-size: contain;
+}
+#filter-panel footer .reset {
+  background-image: url('../assets/layouts/songselect/songfilter-sort-reset.png');
+}
+#filter-panel .filter-head {
+  top: 35%;
+  background: none;
+  word-spacing: 2vw;
+}
+#filter-panel section {
+  top: 39%;
+}
+#filter-panel footer {
+  font-size: 1.45vw;
+}
+#filter-panel #search:focus {
+  outline: none;
+}
+#collection {
+  width: 39%;
+  top: 4%;
+}
+#menu .song img {
+  top: -3%;
+  left: 17%;
+  height: min(114%, 36vw);
+  max-width: none;
+}
+.song-best {
+  position: absolute;
+  left: 0;
+  top: calc(1% + 11vh);
+  width: 25.5vw;
+  height: 7.6vh;
+  box-sizing: border-box;
+  padding-left: 1.1vw;
+  display: flex;
+  align-items: center;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 0 100%);
+  background: linear-gradient(
+    to bottom,
+    #f4eef9 0 3%,
+    #615166e6 4% 23%,
+    #423548ec 24% 81%,
+    #736078ed 82% 94%,
+    #eee5f2 96%
+  );
+  color: white;
+  font:
+    400 4.2vh/1 Exo,
+    sans-serif;
+  text-shadow: 0 1px 3px black;
+  pointer-events: none;
+}
+#menu .song {
+  top: 23.8%;
+}
+#collection {
+  width: 42%;
+  background: transparent;
+}
+
+/* 曲目列表｜外层倾斜，内层修正角度。滚动条和回弹由 navigation.js 驱动。 */
+#songlist .songrow {
+  height: 15.3vh;
+  margin-bottom: 1.7vh;
+}
+#songlist .songrow img {
+  left: 1%;
+  height: 96%;
+  top: 2%;
+}
+#songlist .rating-badge {
+  left: 1%;
+  top: 2%;
+  height: 68%;
+}
+#songlist .songrow span {
+  bottom: 2%;
+}
+#songlist {
+  scrollbar-width: none;
+}
+#songlist::-webkit-scrollbar {
+  display: none;
+}
+#songlist .songrow img {
+  width: 68%;
+  height: 88%;
+  top: 5%;
+  clip-path: polygon(13% 0, 100% 0, 90% 100%, 4% 100%, 0 70%);
+}
+#songlist .songrow {
+  width: calc(100% + 1.5vw);
+}
+#collection {
+  width: 44%;
+  overflow: clip;
+  padding: 0;
+  right: 0;
+}
+#collection #songlist {
+  width: 125%;
+  /* 顶行的倾斜位移最多约占屏宽一成，平板上也给成绩留出位置。 */
+  --list-tilt: min(12deg, atan2(10vw, 100vh));
+  transform: skewX(calc(-1 * var(--list-tilt)));
+  transform-origin: bottom left;
+  overflow-x: hidden;
+  padding-left: 2.3vh;
+  box-sizing: border-box;
+  user-select: none;
+}
+#songlist .songrow {
+  transform: skewX(var(--list-tilt));
+  translate: 0 var(--pull, 0px);
+  width: 100%;
+  height: 14.3vh;
+  margin-bottom: 3.4vh;
+}
+#songlist .songrow img {
+  left: 0;
+  top: 0;
+  height: 100%;
+  width: 100%;
+}
+#songlist .songrow img {
+  clip-path: polygon(4.9vh 0, 100% 0, 100% 100%, 2.4vh 100%, 0 70%);
+}
+#songlist .songrow:after {
+  left: 12%;
+  right: 0;
+  top: 0;
+  bottom: 0;
+}
+#songlist .rating-badge {
+  left: 0;
+  top: 0;
+  width: 16vh;
+  height: 70%;
+  background-color: transparent;
+  background-size: 100% 100%;
+  font-size: 5.5vh;
+  text-align: center;
+}
+#songlist .rating-badge:after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 43%;
+  background: url('../assets/img/songselect/1080/song_cell_corner_light.png') left top/100% 100%
+    no-repeat;
+}
+#songlist .songrow.active:before {
+  left: -3.6vh;
+  top: -11%;
+  height: 122%;
+  width: 12vh;
+  z-index: 0;
+}
+#songlist .songrow span {
+  left: 2.4vh;
+  bottom: 0;
+  height: 30%;
+  padding: 0 5vh 0 10vh;
+  line-height: 4.29vh;
+  font-size: 3.2vh;
+}
+#collection:after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: var(--thumb-top, 0%);
+  height: var(--thumb, 4%);
+  width: 4px;
+  background: #634b72b0;
+  border-radius: 4px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+#collection.scrolling:after {
+  opacity: 1;
+}
+
+/* 对齐角标与右侧铭牌的不透明区域。 */
+#songlist .songrow img {
+  clip-path: polygon(12vh 0, 100% 0, 100% 100%, 7vh 100%, 6vh 70%);
+}
+#songlist .songrow:after {
+  left: 7%;
+  right: -3%;
+  background-size: 100% 124%;
+}
+#menu .song-best {
+  top: 13.5vh;
+  width: 26vw;
+  height: 8.6vh;
+  clip-path: none;
+  background: url('../assets/layouts/1080/songselect/song_score_tab.png') left bottom/106% 234%
+    no-repeat;
+  font-size: 4.45vh;
+  text-shadow:
+    0 2px 3px #231627,
+    1px 0 2px #231627;
+}
+
+#songlist[data-difficulty='1'] {
+  --corner-filter: hue-rotate(250deg) saturate(0.82) brightness(1.15);
+}
+#songlist[data-difficulty='2'] {
+  --corner-filter: hue-rotate(116deg) saturate(0.85) brightness(0.88);
+}
+#songlist[data-difficulty='3'] {
+  --corner-filter: hue-rotate(158deg);
+}
+#songlist[data-difficulty='4'] {
+  --corner-filter: hue-rotate(65deg) saturate(0.42) brightness(1.38);
+}
+#songlist .rating-badge:after {
+  filter: var(--corner-filter, none);
+}
+
+/* 方形曲绘在高 14.3vh 的列表行内裁剪。 */
+#songlist .songrow {
+  container-type: inline-size;
+}
+#songlist .songrow img {
+  left: 10vh;
+  width: calc(47.2cqw - 10vh);
+  object-fit: cover;
+  object-position: center 28%;
+  clip-path: polygon(
+    2vh 0,
+    100% 0,
+    calc(100% - 7cqw) 70%,
+    calc(100% - 4cqw) 100%,
+    0 100%,
+    0 10%
+  );
+}
+
+/* 已玩谱面的两枚标记放在右侧半透明铭牌上，点击仍交给整行处理。 */
+.song-record {
+  position: absolute;
+  z-index: 2;
+  left: 43%;
+  top: 0;
+  height: 76%;
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+  filter: drop-shadow(0 0 0.35vh #fff);
+}
+.song-grade, .song-stamp {
+  display: block;
+  width: min(11.6cqw, 13vh);
+  height: 100%;
+  background: center / 100% auto no-repeat;
+}
+.song-record .song-stamp {
+  margin-left: -1.3cqw;
+}
+#menu .song-best .song-grade {
+  position: absolute;
+  left: 68%;
+  width: 22%;
+  height: 100%;
+  filter: drop-shadow(0 0 0.4vh #fffc);
+}
+@media (max-aspect-ratio: 17/10) {
+  #menu .song-best { font-size: 2.45vw; }
+}

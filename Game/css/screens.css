@@ -1,0 +1,272 @@
+/* 选曲页的浅色玻璃背景。 */
+body {
+  color: #30263b;
+  background: #eee;
+  font-family: Exo, 'Microsoft Yahei', sans-serif;
+}
+header {
+  height: 58px;
+  background: linear-gradient(120deg, #fffffff5, #e8e8efe8);
+  color: #231c2d;
+  box-shadow: 0 3px 12px #33223b55;
+  padding: 0 3%;
+  letter-spacing: 0;
+}
+header button {
+  color: #46304e;
+  border-color: #77647b55;
+  padding: 7px 20px;
+}
+header span:last-child {
+  font-size: 15px;
+}
+footer {
+  display: none;
+}
+#home {
+  position: fixed;
+  inset: 58px 0 0;
+  background: url('../assets/img/1080/bg_select_dark.jpg') center/cover;
+}
+.partner {
+  position: absolute;
+  height: 110%;
+  max-width: 75%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.home-links {
+  position: absolute;
+  left: 19%;
+  top: 20%;
+  width: 30%;
+  z-index: 1;
+  display: grid;
+  gap: 22px;
+}
+.home-links button {
+  font-size: clamp(24px, 3vw, 52px);
+  background: linear-gradient(120deg, #31283edb, #5e4f61bb);
+  color: white;
+  border: 3px solid white;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0 100%);
+  text-shadow: 0 2px 4px #000;
+  box-shadow: 0 5px 10px #0005;
+}
+.home-links button:nth-child(2) {
+  margin-left: -35px;
+}
+.home-links button:nth-child(3) {
+  margin-left: -65px;
+}
+#menu {
+  inset: 58px 0 0;
+  width: 100%;
+  max-width: none;
+  position: fixed;
+  background:
+    linear-gradient(#ffffffb0, #ffffffb0),
+    url('../assets/img/1080/bg_select_light.jpg') center/cover;
+  padding: 28px 3%;
+}
+#menu h1 {
+  display: none;
+}
+.eyebrow {
+  color: #5d3b67;
+  font-size: 13px;
+}
+#menu .song {
+  position: absolute;
+  left: 3%;
+  top: 22%;
+  width: 58%;
+  height: 60%;
+  display: block;
+  margin: 0;
+}
+#menu .song img {
+  position: absolute;
+  left: 24%;
+  top: 6%;
+  width: auto;
+  height: 94%;
+  max-width: 68%;
+  transform: rotate(-4deg);
+  box-shadow: 12px 15px 0 #89b9c866;
+}
+#menu .song > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+  text-shadow: 0 2px 2px white;
+  z-index: 1;
+}
+#menu .song h2 {
+  font-size: clamp(25px, 3vw, 51px);
+  max-width: 700px;
+  color: #241c2d;
+}
+#menu .song small {
+  color: #312638;
+  font-size: 19px;
+}
+#menu .song span {
+  color: #6c4c76;
+  background: #ffffffbb;
+  padding: 4px;
+}
+#collection {
+  position: absolute;
+  right: 0;
+  top: 14px;
+  width: 34%;
+  bottom: 0;
+  background: #ffffff33;
+  padding: 0 12px;
+}
+.library-tools {
+  display: flex;
+  gap: 8px;
+}
+.library-tools input,
+.library-tools select {
+  background: #fffc;
+  border: 1px solid #b2a1b8;
+  padding: 10px;
+  min-width: 0;
+  width: 50%;
+  color: #49344f;
+  font: inherit;
+  font-size: 13px;
+}
+#count {
+  font-size: 12px;
+  padding: 12px;
+  color: #6d5178;
+}
+#songlist {
+  height: calc(100% - 90px);
+  overflow-y: auto;
+  padding-bottom: 20px;
+}
+.songrow {
+  display: block;
+  position: relative;
+  width: 100%;
+  height: 94px;
+  margin: 0 0 16px;
+  padding: 0;
+  background: linear-gradient(110deg, #66295e, #34243ddb);
+  color: white;
+  border: 2px solid #fff;
+  overflow: hidden;
+  text-align: left;
+  clip-path: polygon(5% 0, 100% 0, 100% 100%, 0 100%);
+}
+.songrow img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.6;
+}
+.songrow span {
+  position: absolute;
+  bottom: 23px;
+  left: 8%;
+  font-size: 21px;
+  text-shadow: 0 2px 4px black;
+}
+.songrow small {
+  position: absolute;
+  bottom: 4px;
+  left: 8%;
+  background: #30223cc9;
+  padding: 2px 8px;
+}
+.songrow.active {
+  border-color: #b5389c;
+  box-shadow: 0 0 15px #9e56ac;
+}
+#menu #start {
+  position: absolute;
+  left: 39%;
+  bottom: 5%;
+  width: 23%;
+  background: linear-gradient(135deg, #9d5da2, #4b2d5e);
+  color: white;
+  clip-path: polygon(7% 0, 100% 0, 93% 100%, 0 100%);
+}
+#menu .guide {
+  position: absolute;
+  left: 3%;
+  bottom: 2%;
+  color: #4f3d5d;
+  font-size: 11px;
+}
+#menu .settings {
+  position: absolute;
+  top: 125px;
+  left: 3%;
+  z-index: 5;
+  background: #55415deb;
+  padding: 16px;
+  color: white;
+}
+.playing header {
+  color: #fff;
+}
+.playing #home {
+  display: none;
+}
+.playing canvas {
+  display: block;
+}
+#overlay {
+  color: white;
+}
+@media (max-width: 800px) {
+  header span:last-child {
+    font-size: 10px;
+  }
+  .songrow span {
+    font-size: 14px;
+  }
+  #menu .song h2 {
+    font-size: 24px;
+  }
+  #menu .guide {
+    display: none;
+  }
+}
+#home .partner {
+  height: 140%;
+  max-width: 85%;
+}
+body.playing header #options {
+  display: none;
+}
+
+/* 提高曲目信息在不同亮度曲绘上的可读性。 */
+#menu .song > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-shadow:
+    0 2px 3px #30263b,
+    0 0 2px #30263b;
+}
+#menu .song h2 {
+  order: 0;
+  color: white;
+  margin: 0 0 12px;
+}
+#menu .song small {
+  order: 1;
+  color: white;
+}
+#menu .song span {
+  order: 2;
+  margin-top: 12px;
+  text-shadow: none;
+}

@@ -1,0 +1,347 @@
+/* 顶栏细节｜资源、头像和玩家信息。 */
+/* 紧凑顶栏和六边形资源图块。 */
+body:not(.playing) header {
+  height: 6vh;
+  min-height: 0;
+  padding: 0;
+  display: block;
+}
+header #pagetitle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 31%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4vw;
+}
+header #navhome {
+  z-index: 2;
+  left: 28.5%;
+  top: 0;
+  height: 100%;
+  padding: 0;
+  width: 4%;
+  font-size: 2vw;
+}
+header > span:last-child {
+  position: absolute;
+  left: 40%;
+  right: 8.5%;
+  top: 0;
+  display: flex;
+  gap: 0;
+  align-items: center;
+  font-size: 1.35vw;
+}
+header > span:last-child > span {
+  flex: none;
+  height: 100%;
+}
+header > span:last-child > span:first-child {
+  width: 14%;
+  justify-content: flex-start;
+}
+header #avatar {
+  width: 15%;
+  height: 200%;
+  margin: 0;
+  align-self: flex-start;
+  flex: none;
+}
+header #options2,
+header .currency {
+  height: 100%;
+  width: 11%;
+  min-width: 0;
+  flex: none;
+  padding: 0;
+  font-size: 1.25vw;
+  background-size: 100% 100%;
+  clip-path: polygon(24% 0, 76% 0, 100% 50%, 76% 100%, 24% 100%, 0 50%);
+}
+header #options2 {
+  margin-left: 1%;
+}
+header > span:last-child > span:nth-of-type(2) {
+  width: 15%;
+}
+header > span:last-child > span:nth-of-type(3) {
+  width: 21%;
+}
+header #player-score {
+  font-size: 0.85vw;
+}
+button:active {
+  filter: brightness(1.16);
+}
+
+header > span:last-child {
+  width: 51.5vw;
+  flex: none;
+}
+header .currency,
+header #options2 {
+  width: 5.5vw;
+  flex: 0 0 5.5vw;
+}
+header #avatar {
+  width: 7vw;
+  flex: 0 0 7vw;
+}
+header .currency {
+  background-color: transparent;
+}
+body:not(.playing) header .currency.memory {
+  background-image: url('../assets/layouts/1080/topbar/top_button_settings.png');
+}
+
+/* 主菜单按钮以背景美术为基准定位，立绘位置见 data/partner-layouts.json。 */
+#home {
+  background-size: 100% auto !important;
+  background-position: center 24% !important;
+}
+#home .partner {
+  height: 155%;
+  max-width: 95%;
+}
+#home .home-links button {
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  clip-path: none;
+  border: 0;
+  box-shadow: none;
+}
+#home .home-links button:before {
+  display: none;
+}
+#home .home-links #openlibrary {
+  background-image: url('../assets/layouts/1080/mainmenu/main_musicplay.png');
+}
+#home .home-links [data-panel='故事模式'] {
+  background-image: url('../assets/layouts/1080/mainmenu/main_story.png');
+}
+#home .home-links [data-panel='段位挑战'] {
+  background-image: url('../assets/layouts/1080/mainmenu/main_course.png');
+}
+#home .home-links #homeoptions {
+  background-image: url('../assets/layouts/1080/mainmenu/main_more.png');
+}
+#home .home-links .globe-entry {
+  background-image: url('../assets/layouts/1080/mainmenu/main_network.png');
+  font-size: 0;
+}
+#home .home-links .world-entry {
+  background-image: url('../assets/layouts/1080/mainmenu/world.png');
+  top: 28%;
+  height: 38%;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.world-entry span {
+  font-size: 3.5vw;
+}
+.world-entry small {
+  margin-top: 2vh;
+}
+#home .update-card {
+  padding: 0;
+  right: 0;
+  bottom: 7%;
+  gap: 2.5vw;
+  background: none;
+}
+#home .update-card span {
+  transform: rotate(180deg);
+  font-size: 2.1vw;
+}
+#home .update-card img {
+  width: 9.5vw;
+}
+header #options2 {
+  margin-left: 0;
+}
+header #avatar {
+  width: 6.4vw;
+  flex-basis: 6.4vw;
+}
+header > span:last-child > span:first-child {
+  width: 6.8vw;
+}
+header > span:last-child {
+  left: 40%;
+}
+#home .home-links button {
+  height: 14.5%;
+  background-size: 100% 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+#home .home-links .world-entry {
+  height: 38%;
+  background-image:
+    linear-gradient(140deg, #c5d4df44, #13192d88), url('../assets/img/1080/bg_select_dark.jpg');
+  border: 0;
+}
+#home .home-links .world-entry:before {
+  display: block;
+  inset: 1% !important;
+  border: 0 !important;
+  transform: none;
+  background: white;
+  clip-path: polygon(
+    50% 0,
+    100% 50%,
+    50% 100%,
+    0 50%,
+    50% 0,
+    50% 1.5%,
+    1.5% 50%,
+    50% 98.5%,
+    98.5% 50%,
+    50% 1.5%
+  );
+  pointer-events: none;
+}
+#home .update-card span {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  line-height: 1;
+}
+#home {
+  background-position: center 26% !important;
+}
+
+body:not(.playing) header > span:last-child {
+  left: 39%;
+  right: auto;
+  width: 52.4%;
+  display: grid;
+  grid-template-columns: 7.6fr 8.4fr 5.5fr 15.4fr 15.4fr;
+}
+body:not(.playing) header > span:last-child > span {
+  width: auto;
+  justify-content: center;
+}
+body:not(.playing) header > span:last-child > span:first-child {
+  justify-content: flex-end;
+  padding-right: 0.25vw;
+}
+body:not(.playing) header #avatar {
+  width: 6.4vw;
+  height: 6.4vw;
+  justify-self: start;
+  transform: translateY(-1.25vw);
+}
+body:not(.playing) header :is(#options2, .currency) {
+  width: 100%;
+  height: 100%;
+  background-size: 100% 143%;
+  background-position: center 28%;
+  clip-path: none;
+  color: white;
+}
+body:not(.playing) header .currency.memory {
+  background-image: url('../assets/layouts/1080/topbar/top_button_special.png');
+}
+
+body:not(.playing) header > span:last-child {
+  grid-template-rows: 100%;
+}
+body:not(.playing) header .resource-button {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 5.5vw;
+  gap: 0;
+  font-size: 1.15vw;
+  white-space: nowrap;
+}
+body:not(.playing) header :is(#options2, .currency) {
+  position: relative;
+  justify-self: center;
+  isolation: isolate;
+  overflow: hidden;
+  width: 6.4vw;
+  background: transparent;
+}
+body:not(.playing) header :where(#options2, .currency)::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: -1.25vw 0 auto;
+  aspect-ratio: 1;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background: linear-gradient(145deg, #64516f, #39213d 70%, #584960);
+}
+body:not(.playing) header .currency::before {
+  background: linear-gradient(145deg, #20728a, #071c2b 65%, #15546a);
+}
+body:not(.playing) header .currency.memory::before {
+  background: linear-gradient(165deg, #bf277b 15%, #6a417f 54%, #303175 80%);
+}
+body:not(.playing) header #options2::before {
+  background:
+    linear-gradient(#442d48aa, #442d48aa),
+    url('../assets/layouts/topbar/settings.png') center / 1.9vw auto no-repeat,
+    linear-gradient(145deg, #64516f, #39213d 70%, #584960);
+  background-position: center;
+}
+header #avatar #player-score {
+  display: grid;
+  place-items: center;
+  width: 3.6vw;
+  height: 3.6vw;
+  right: -1vw;
+  bottom: -0.2vw;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  background: transparent url('../assets/img/rating_0.png') center / contain no-repeat;
+  color: white;
+  font-size: 1.08vw;
+  font-weight: bold;
+  text-shadow: 0 1px 3px #171322;
+}
+body:not(.playing) header .resource-button:is(:hover, :focus-visible, :active),
+body:not(.playing) header #options2:is(:hover, :focus-visible, :active) {
+  background: transparent;
+  box-shadow: none;
+  border: 0;
+}
+body:not(.playing) header :is(#options2, .currency)::before {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: none;
+  background: var(--badge) center center/100% 110% no-repeat;
+}
+body:not(.playing) header #options2 {
+  --badge: url('../assets/layouts/1080/topbar/top_button_settings_pressed.png');
+}
+body:not(.playing) header #options2::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../assets/layouts/topbar/settings.png') center/1.9vw auto no-repeat;
+  opacity: 0.35;
+  z-index: -1;
+}
+body:not(.playing) header .currency,
+body:not(.playing) header .currency.memory {
+  background: transparent;
+  --badge: url('../assets/layouts/1080/topbar/top_button.png');
+}
+body:not(.playing) header .currency.memory {
+  --badge: url('../assets/layouts/1080/topbar/top_button_special.png');
+}
+body:not(.playing) header #options2:is(:hover, :focus-visible, :active),
+body:not(.playing) header .resource-button:is(:hover, :focus-visible, :active) .currency {
+  --badge: url('../assets/layouts/1080/topbar/top_button_pressed.png');
+}
+body:not(.playing) header .resource-button:is(:hover, :focus-visible, :active) .memory {
+  --badge: url('../assets/layouts/1080/topbar/top_button_special_pressed.png');
+}

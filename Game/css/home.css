@@ -1,0 +1,305 @@
+/* 主页更新卡片｜美术按设计稿比例缩放，切换逻辑见 home.js。 */
+.updates-carousel {
+  --art: url('../assets/layouts/1080/mainmenu/update/back_frame.png');
+  position: absolute;
+  font-size: min(0.052083333vw, 0.092592593vh);
+  width: 325em;
+  height: 220em;
+  right: 63.5em;
+  bottom: 78em;
+  background: var(--art) center/100% auto no-repeat;
+  isolation: isolate;
+}
+.updates-carousel::before,
+.updates-carousel::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.updates-carousel::before {
+  z-index: -1;
+  width: 703em;
+  height: 947em;
+  top: -365em;
+  background: url('../assets/layouts/1080/mainmenu/update/back_shadow.png') center/contain
+    no-repeat;
+}
+.updates-carousel::after {
+  width: 232em;
+  height: 53em;
+  bottom: 100%;
+  background: url('../assets/layouts/1080/mainmenu/update/update_banner.png') center/contain
+    no-repeat;
+}
+.updates-carousel button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: inherit;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  box-shadow: none;
+}
+.updates-carousel .cover {
+  left: 52.5em;
+  width: 220em;
+  height: 220em;
+}
+.updates-carousel .cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.updates-carousel .previous,
+.updates-carousel .next {
+  width: 64em;
+  height: 80em;
+  background: url('../assets/layouts/1080/mainmenu/update/arrow.png') center/contain no-repeat;
+}
+.updates-carousel .previous {
+  right: 272.5em;
+}
+.updates-carousel .next {
+  left: 272.5em;
+  transform: translateY(-50%) scaleX(-1);
+}
+.updates-carousel .previous:active,
+.updates-carousel .next:active {
+  background-image: url('../assets/layouts/1080/mainmenu/update/arrow_pressed.png');
+}
+/* 按钮之间的透明区域允许点击穿透，避免遮挡下层控件。 */
+#home .home-links {
+  pointer-events: none;
+}
+#home .home-links button {
+  pointer-events: auto;
+}
+.updates-carousel .cover {
+  overflow: hidden;
+}
+.updates-carousel .cover img {
+  position: absolute;
+  inset: 0;
+}
+#menu .outgoing-song {
+  pointer-events: none;
+}
+#menu .outgoing-song img {
+  animation: none;
+}
+/* 主页入场期间保持背景不透明。 */
+#home {
+  animation: none;
+  background-color: #eee;
+}
+body:not(.playing):not(:has(#menu:not([hidden]))) #stage {
+  visibility: hidden;
+}
+
+/* 主菜单背景与入口热区。 */
+#home {
+  isolation: isolate;
+  overflow: hidden;
+}
+.menu-scenery {
+  position: absolute;
+  inset: -1.5%;
+  z-index: -1;
+  background: center/cover;
+  animation: scenery-drift 8s ease-in-out infinite alternate;
+}
+@keyframes scenery-drift {
+  from {
+    translate: -0.65% 0.35%;
+  }
+  to {
+    translate: 0.65% -0.35%;
+  }
+}
+#home .partner {
+  animation: partner-breathe 4s ease-in-out infinite;
+  transform-origin: 65% 66%;
+  pointer-events: none;
+}
+@keyframes partner-breathe {
+  50% {
+    translate: 0 -0.5%;
+    scale: 1.006;
+    rotate: 0.16deg;
+  }
+}
+#home .home-links button {
+  font-size: min(4.1vw, 8.6vh);
+  height: 16.8%;
+  line-height: 1;
+  font-weight: 400;
+  padding: 0 1.8% 1% 0;
+}
+#home .home-links #openlibrary {
+  left: 14%;
+  top: 16.4%;
+  width: 32%;
+}
+#home .home-links #openlibrary:after {
+  content: '';
+  position: absolute;
+  left: -2%;
+  top: -12%;
+  width: 17%;
+  height: 56%;
+  background: url('../assets/layouts/1080/mainmenu/new_badge.png') center/contain no-repeat;
+}
+#home .home-links button:nth-child(2) {
+  left: 9%;
+  top: 32.4%;
+  width: 35%;
+}
+#home .home-links button:nth-child(3) {
+  left: 4.4%;
+  top: 48.4%;
+  width: 37%;
+}
+#home .home-links .globe-entry {
+  left: 8.5%;
+  top: 64%;
+  width: 19%;
+  font-size: 0;
+}
+#home .home-links #homeoptions {
+  left: 25.4%;
+  top: 64%;
+  width: 20.5%;
+}
+#home .home-links .world-entry {
+  left: 34.7%;
+  top: 27%;
+  width: 23.5%;
+  height: 45%;
+  clip-path: none;
+  background-image: url('../assets/layouts/1080/mainmenu/world_offline.png');
+}
+#home .world-entry span {
+  display: block;
+  width: 72%;
+  height: 32%;
+  margin: auto;
+  background: url('../assets/layouts/1080/mainmenu/world_text.png') center/contain no-repeat;
+  font-size: 0;
+}
+#home .world-entry small {
+  display: none;
+}
+#scenery-toggle {
+  left: 2.4%;
+  bottom: 4%;
+  width: 8%;
+  height: 12%;
+  transform: none;
+  background: transparent url('../assets/img/1080/customize/themes-btn.png') center top/auto 78%
+    no-repeat;
+  border: 0;
+  color: white;
+  text-shadow: 0 1px 3px black;
+  font-size: min(1.2vw, 2.5vh);
+  padding: 8.5vh 0 0;
+  line-height: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  #home .partner,
+  .menu-scenery {
+    animation: none;
+  }
+}
+#home .partner {
+  height: 209%;
+  max-width: none;
+}
+#home .home-links {
+  translate: 0 1.8vh;
+}
+#home .home-links .world-entry:before {
+  display: none;
+}
+#scenery-toggle {
+  background-size: 145% auto;
+  background-position: center 18%;
+  padding: 8.5vh 0 0;
+}
+
+/* 主菜单立绘｜这里控制尺寸。位置由 data/partner-layouts.json 统一控制，呼吸动画见 opening.css。 */
+#home .partner {
+  height: 183%;
+  width: 196vh;
+  object-fit: fill;
+}
+#home .home-links #openlibrary,
+#home .home-links [data-panel='故事模式'],
+#home .home-links [data-panel='段位挑战'] {
+  padding-right: 6%;
+}
+#scenery-toggle {
+  height: 13%;
+  background-size: auto 90%;
+  background-position: center top;
+  padding-top: 8vh;
+}
+
+
+#home .home-links button:nth-child(2) {
+  left: 8.5%;
+  width: 33%;
+  rotate: -0.7deg;
+}
+#home .home-links #openlibrary.visited:after {
+  display: none;
+}
+.scenery-list {
+  scrollbar-width: none;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+}
+.scenery-list::-webkit-scrollbar {
+  display: none;
+}
+.scenery-list button {
+  cursor: inherit;
+  translate: var(--pull, 0) 0;
+  transition: translate 0.32s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.scenery-list.dragging {
+  cursor: grabbing;
+}
+.scenery-list.dragging button {
+  transition: none;
+}
+
+
+#home .home-links button:nth-child(2) {
+  rotate: 0deg;
+}
+.updates-carousel .cover {
+  left: 12.5em;
+  width: 300em;
+  height: 236em;
+}
+.updates-carousel .cover img {
+  inset: 50% auto auto 50%;
+  width: 220em;
+  height: 220em;
+  transform: translate(-50%, -50%);
+  object-fit: contain;
+}
+.updates-carousel .cover img.pack-art {
+  height: 236em;
+}
+.updates-carousel .previous {
+  right: 325em;
+}
+.updates-carousel .next {
+  left: 325em;
+}

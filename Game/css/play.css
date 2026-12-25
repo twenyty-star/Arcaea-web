@@ -1,0 +1,390 @@
+/* game-touch-v1
+   仅在倒计时和演奏时把单指拖动与多指手势交给游戏，避免浏览器接管后取消按键。 */
+body.playing:not(.pause-menu),
+body.playing:not(.pause-menu) #stage {
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+/* 页面边缘不触发下拉刷新。暂停和退出后恢复浏览器默认行为。 */
+html:has(> body.playing:not(.pause-menu)) {
+  overscroll-behavior: none;
+}
+
+/* 演奏界面｜轨道由 Canvas 绘制，分数、血条与暂停按钮由这里定位。 */
+body.playing :is(.keys, #accuracy, footer) {
+  display: none;
+}
+body.playing .score {
+  height: 14%;
+  min-width: 0;
+  padding: 1vh 3.5vw 0 5.7vw;
+  text-align: left;
+  border-bottom: 2px solid #d9c7e3;
+}
+body.playing .score small {
+  letter-spacing: 0;
+  font-size: 1vw;
+}
+body.playing .score strong {
+  font-size: 4vw;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+body.playing #hud > div:first-child {
+  min-width: 0;
+  top: 17.5%;
+  height: 18%;
+  padding: 5.4vh 1vw 0 12.3vw;
+}
+body.playing #difficulty {
+  position: absolute;
+  right: 2vw;
+  top: 0.3vh;
+  font-size: 1.3vw;
+}
+/* 连击数字使用 APK 的 GeosansLight（下方的 Score 字体）。
+   按轨道高度定位，数字中心在画面约 58% 处，位数变化时保持居中。 */
+body.playing #combo {
+  position: absolute;
+  left: 50%;
+  top: 58.5%;
+  transform: translate(-50%, -50%);
+  font: 400 min(16.5vh, 24vw) / 1 Score, sans-serif;
+  color: #72416e;
+  -webkit-text-stroke: 0.15vh currentColor;
+  opacity: 0.84;
+  text-shadow: 0 0 0.35vh #fff9;
+  pointer-events: none;
+  user-select: none;
+}
+body.playing #progress {
+  top: 17%;
+  left: 70%;
+  max-width: 30%;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  max-width: none;
+}
+/* 回忆条和暂停键共用同一条分界线，横屏比例变化时也能留出间距。 */
+body.playing {
+  --recall-left: 4.4vw;
+  --recall-width: 2.65vw;
+  --recall-right: calc(var(--recall-left) + var(--recall-width));
+}
+body.playing .gauge {
+  top: 0;
+  height: 67.5%;
+  z-index: 3;
+  left: var(--recall-left);
+  width: var(--recall-width);
+  pointer-events: none;
+  border: 1px solid #48374e99;
+  background: repeating-linear-gradient(45deg, #fff 0 0.42vh, #c8c2cd 0.44vh 0.7vh);
+  box-shadow: 0 0 0.9vh #20163088;
+  overflow: hidden;
+}
+body.playing header #pause {
+  left: 0;
+  top: 2.8%;
+  width: 13.65vw;
+  height: 12.3vh;
+  /* 保留整块按钮的点击范围，文字和图标放在回忆条右侧、斜边左侧。 */
+  padding: 0 2.45vw 0 var(--recall-right);
+  letter-spacing: 0;
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 0 100%);
+  background: linear-gradient(140deg, #38314c, #272139);
+  font-size: 0;
+}
+body.playing header #pause::before {
+  content: 'PAUSE';
+  display: block;
+  font: 600 min(1.55vh, 0.94vw) sans-serif;
+}
+body.playing header #pause::after {
+  /* 用左右边框画暂停符号，避免不同设备的字体改变图标宽度。 */
+  content: '';
+  display: block;
+  box-sizing: border-box;
+  width: min(2.5vh, 1.55vw);
+  height: min(3.8vh, 2.4vw);
+  margin: 0.8vh auto 0;
+  border-inline: min(0.83vh, 0.52vw) solid currentColor;
+}
+body.playing .gauge i {
+  left: 0;
+  height: var(--recall-fill, 0%);
+  background: linear-gradient(#52d4ea, #5479aa);
+  box-shadow: inset 0 0 0.6vh #32254066;
+}
+/* 普通和简单模式在 70% 有通关刻度。困难模式只看剩余量。 */
+body.playing .gauge:not([data-mode='hard'])::after {
+  content: '';
+  position: absolute;
+  bottom: 70%;
+  inset-inline: 0;
+  height: 1px;
+  background: #514365ab;
+}
+body.playing .gauge.clear i,
+.result-meter.clear:not([data-mode='hard']) i {
+  background: url('../assets/img/hp_bar_easy_clear.png') center/100% 100%;
+}
+body.playing .gauge[data-mode='easy']:not(.clear) i {
+  background: url('../assets/img/hp_bar_easy.png') center/100% 100%;
+}
+body.playing .gauge[data-mode='hard'] i,
+.result-meter[data-mode='hard'] i {
+  background: url('../assets/img/hp_bar_hard.png') center/100% 100%;
+}
+body.playing .gauge i::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(45deg, #30264238 0 0.25vh, transparent 0.28vh 0.67vh);
+}
+body.playing header {
+  z-index: 1;
+}
+body.playing #hud {
+  z-index: 2;
+}
+body.playing #hud > div:first-child {
+  isolation: isolate;
+  background: transparent;
+  height: 18.4%;
+  padding-top: 5.2vh;
+  padding-left: 12.6vw;
+  text-shadow: 0 2px 3px #201529;
+}
+body.playing #hud > div:first-child::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 27% 100%);
+  background:
+    linear-gradient(to bottom, transparent 27%, #251a35a6 27% 90%, #b581a77a 90%),
+    linear-gradient(135deg, #766988ce 54%, #543958dd 54%),
+    url('../assets/img/bgshape-pause.png') center/cover;
+}
+body.playing #playing-cover {
+  left: 4.7vw;
+  top: 3.6vh;
+  box-shadow: 1px 3px 5px #20152788;
+}
+body.playing .score {
+  background:
+    linear-gradient(112deg, #302c4cbf, #503451ad),
+    url('../assets/img/bgshape-pause.png') center/cover;
+}
+body.playing header #pause {
+  background:
+    linear-gradient(130deg, #343049aa, #282239bb),
+    url('../assets/img/bgshape-pause.png') center/cover;
+}
+body.playing .gauge span {
+  left: 0;
+  right: 0;
+  text-align: center;
+  /* 数字跟随色条上沿，接近满槽时停在顶部，避免被裁掉。 */
+  top: auto;
+  bottom: min(var(--recall-fill, 0%), 100% - 1.2em);
+  font: bold min(2.7vh, 1.3vw) / 1.2 Exo, sans-serif;
+  text-shadow: 0 0 2px #150e21, 0 1px 3px #150e21;
+}
+
+/* 演奏结束：斜纹先从两侧进入，菱形在中央展开，文字最后对焦。 */
+.track-ending {
+  --tint: #61134e;
+  --edge: #352750;
+  --glow: #ffcee9;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  overflow: hidden;
+  background: #130e203f;
+  animation: end-scene 2.75s both;
+}
+.track-ending.fail {
+  --tint: #7d1535;
+  --edge: #260e28;
+  --glow: #ffadb8;
+}
+.track-ending.full {
+  --tint: #633082;
+  --edge: #3d508c;
+  --glow: #f3e1ff;
+}
+.track-ending.pure {
+  --tint: #a0f6f9;
+  --edge: #a499ca;
+  --glow: #fff;
+}
+.track-ending > * {
+  grid-area: 1 / 1;
+}
+.end-ribbon {
+  width: 100vw;
+  height: 21vh;
+  position: relative;
+  background: linear-gradient(95deg, var(--tint), var(--edge));
+  opacity: 0.72;
+  box-shadow: inset 0 0 1.3vh #241a3966;
+  animation: end-band 0.56s ease-out both;
+}
+.end-ribbon::before,
+.end-ribbon::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  height: 4.2vh;
+  background: url('../assets/img/end_stripe_top_p.png') center/auto 100% repeat-x;
+  bottom: 100%;
+  animation: end-stripe 0.65s ease-out both;
+}
+.end-ribbon::after {
+  top: 100%;
+  background-image: url('../assets/img/end_stripe_bottom_p.png');
+  --stripe-start: 100%;
+}
+.fail .end-ribbon { filter: hue-rotate(33deg); }
+.pure .end-ribbon { filter: brightness(1.35) saturate(0.8); }
+.track-ending img {
+  width: min(98vh, 114vw);
+  max-width: none;
+  position: relative;
+  animation: end-crystal 0.66s 0.18s cubic-bezier(0.21, 0.76, 0.32, 1) both;
+}
+.track-ending.fail img { filter: hue-rotate(45deg) brightness(0.82); }
+.track-ending strong {
+  position: relative;
+  white-space: nowrap;
+  font: 400 min(10.6vh, 8.5vw) Result, sans-serif;
+  letter-spacing: 0.035em;
+  color: #24192e;
+  text-shadow: 0 0 0.6vh var(--glow), 0 0 0.3vh white;
+  animation: end-title 0.49s 0.36s ease-out both;
+}
+.track-ending.pure strong {
+  color: #124058;
+  text-shadow: 0 0 0.5vh white, 0 0 1.8vh #aff;
+}
+@keyframes end-scene {
+  0%, 100% { opacity: 0; }
+  16%, 87% { opacity: 1; }
+}
+@keyframes end-band {
+  from { transform: scaleY(1.65); opacity: 0; }
+}
+@keyframes end-stripe {
+  from { transform: translateX(var(--stripe-start, -100%)); }
+}
+@keyframes end-crystal {
+  from { transform: scale(0.34) rotate(-12deg); opacity: 0; }
+}
+@keyframes end-title {
+  from { opacity: 0; transform: scale(1.24); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .track-ending, .track-ending > *, .end-ribbon::before, .end-ribbon::after,
+  .song-intro.back-gate .door, .song-intro.back-gate.opening .door {
+    animation: none;
+  }
+}
+
+/* 暂停菜单与结算页共用遮罩，依靠 body 的状态类区分。 */
+body.pause-menu #overlay:not([hidden]) {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  animation: none;
+  z-index: 100;
+  background:
+    url('../assets/layouts/1080/pause/pause_backing.png') center/100% 61.111% no-repeat,
+    url('../assets/layouts/1080/pause/pause_background_shadow.png') center/100% 103% no-repeat,
+    rgba(14, 11, 23, 0.4);
+}
+body.pause-menu #overlay #resulttag {
+  position: absolute;
+  top: 44.5%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font:
+    300 6.5vh/1 Exo,
+    'Segoe UI Light',
+    sans-serif;
+  letter-spacing: 0;
+}
+body.pause-menu #overlay :is(#resulttitle, #stats) {
+  display: none;
+}
+body.pause-menu #overlay button {
+  position: absolute;
+  top: 56.7%;
+  width: 21%;
+  height: 9.91%;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  background: transparent url('../assets/layouts/1080/pause/button.png') center/100% 100% no-repeat;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: white;
+  font: 400 3.7vh/1 sans-serif;
+}
+body.pause-menu #overlay #resume {
+  left: 26%;
+  height: 7.87%;
+  background-image: url('../assets/layouts/1080/pause/resume_button.png');
+}
+body.pause-menu #retry {
+  left: 50%;
+}
+body.pause-menu #return {
+  left: 74%;
+}
+body.pause-menu #overlay button:active {
+  filter: brightness(1.3);
+}
+
+body.settlement header #avatar[data-gain]::after {
+  content: 'POTENTIAL' '\a' attr(data-gain);
+  white-space: pre;
+  position: absolute;
+  left: 100%;
+  top: 10%;
+  width: 6.8vw;
+  height: 6.5vw;
+  display: grid;
+  place-content: center;
+  padding-bottom: 0.7vw;
+  box-sizing: border-box;
+  background: url('../assets/img/rating_0.png') center/contain no-repeat;
+  color: white;
+  text-shadow: 0 1px 3px #031821;
+  font: 500 1.12vw/1.5 sans-serif;
+  pointer-events: none;
+}
+body.settlement header #options2 {
+  visibility: hidden;
+}

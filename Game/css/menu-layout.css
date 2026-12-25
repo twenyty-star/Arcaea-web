@@ -1,0 +1,603 @@
+/* 首页布局与动效，使用 APK 中的界面素材。 */
+
+/* 顶栏、主菜单入口与资源说明弹窗。 */
+header {
+  height: 6vh;
+  min-height: 42px;
+  padding: 0 3%;
+  gap: 1vw;
+  background:
+    linear-gradient(110deg, #fffffff2, #eeeef4ed),
+    url('../assets/img/1080/bg_select_light.jpg') center/cover;
+}
+header #navhome {
+  position: absolute;
+  left: 0;
+  border: 0;
+  background: transparent;
+}
+header #pagetitle {
+  width: 29%;
+  text-align: center;
+  font-size: clamp(15px, 1.5vw, 28px);
+}
+header > span:last-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+  gap: 2vw;
+  height: 100%;
+  font-size: clamp(12px, 1.45vw, 26px);
+}
+header #avatar {
+  height: 10vh;
+  width: 7vw;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  z-index: 4;
+  align-self: flex-start;
+  margin-top: -1vh;
+}
+#avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 2px #39263e);
+}
+.currency {
+  background: linear-gradient(130deg, #02556b, #092739);
+  clip-path: polygon(22% 0, 78% 0, 100% 50%, 78% 100%, 22% 100%, 0 50%);
+  color: white;
+  padding: 1vh 2.4vw;
+}
+.currency.memory {
+  background: linear-gradient(130deg, #9b4296, #44326e);
+}
+header #options2 {
+  background: #503552;
+  color: white;
+  clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+  border: 0;
+}
+header #pause {
+  display: none;
+}
+.playing header #pause {
+  display: block;
+}
+#home {
+  inset: 6vh 0 0;
+  background:
+    linear-gradient(90deg, transparent 40%, #ffffff70),
+    url('../assets/img/1080/bg_select_dark.jpg') center/cover;
+  animation: page-in 0.6s both;
+}
+#home .partner {
+  height: 140%;
+  max-width: 85%;
+  animation: partner-in 1s both;
+}
+.home-links {
+  left: 16%;
+  top: 19%;
+  width: 40%;
+  height: 56%;
+  display: block;
+}
+.home-links button {
+  position: absolute;
+  margin: 0 !important;
+  padding: 0;
+  height: 21%;
+  width: 65%;
+  font-size: clamp(22px, 3.4vw, 64px);
+  border: 0;
+  background:
+    linear-gradient(115deg, #353143dd, #5f5066d9),
+    url('../assets/char/55_icon.png') right/contain no-repeat;
+  clip-path: polygon(9% 0, 100% 0, 91% 100%, 0 100%);
+  filter: drop-shadow(0 2px 2px #111);
+  animation: menu-in 0.6s both;
+}
+.home-links button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-top: 3px solid white;
+  border-bottom: 5px solid #eee;
+  pointer-events: none;
+}
+.home-links button:hover {
+  filter: brightness(1.3) drop-shadow(0 0 10px #d2bcf3);
+  translate: 8px 0;
+}
+.home-links #openlibrary {
+  left: 18%;
+  top: 0;
+}
+.home-links button:nth-child(2) {
+  left: 9%;
+  top: 26%;
+  animation-delay: 0.08s;
+}
+.home-links button:nth-child(3) {
+  left: 0;
+  top: 52%;
+  animation-delay: 0.16s;
+}
+.home-links #homeoptions {
+  left: 40%;
+  top: 78%;
+  width: 35%;
+  animation-delay: 0.24s;
+}
+.home-links .globe-entry {
+  left: 8%;
+  top: 78%;
+  width: 32%;
+  animation-delay: 0.24s;
+}
+.home-links .world-entry {
+  left: 62%;
+  top: 26%;
+  height: 57%;
+  width: 40%;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  background:
+    linear-gradient(#39334d55, #111626aa),
+    url('../assets/img/1080/bg_select_dark.jpg') center/cover;
+  border: 0;
+}
+.world-entry span {
+  display: block;
+  font-size: 3.6vw;
+}
+.world-entry small {
+  display: block;
+  font-size: 1.4vw;
+}
+.world-entry:before {
+  inset: 15% !important;
+  border: 3px solid white !important;
+  transform: rotate(45deg);
+}
+.update-card {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 2vw;
+  padding: 2vw;
+  background: linear-gradient(90deg, transparent, #16112799);
+  color: white;
+}
+.update-card img {
+  width: 9.5vw;
+  box-shadow: 0 4px 15px #0008;
+}
+.update-card span {
+  writing-mode: vertical-rl;
+  font-size: 2.5vw;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+#menu {
+  top: 6vh;
+  animation: page-in 0.4s both;
+}
+#menu .song img {
+  animation: jacket-in 0.35s both;
+}
+.songrow:hover {
+  translate: -6px 0;
+}
+.songrow.active {
+  background: #a3559b;
+}
+.songrow.active span {
+  color: #fff;
+}
+.songrow {
+  transition:
+    translate 0.2s,
+    filter 0.2s;
+}
+#avatar-picker {
+  width: min(850px, 85vw);
+  max-height: 82vh;
+  background: #f4eff8f5;
+  color: #39243f;
+  border: 1px solid #c7a3ce;
+  padding: 24px;
+  box-shadow: 0 15px 100px #160c3099;
+}
+#avatar-picker::backdrop {
+  background: #1b152b99;
+  backdrop-filter: blur(7px);
+}
+.picker-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.picker-heading button {
+  color: #513855;
+  border-color: #8c6899;
+}
+.avatar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(85px, 1fr));
+  gap: 10px;
+}
+.avatar-grid button {
+  padding: 0;
+  border: 2px solid transparent;
+  background: #ddd1e4;
+}
+.avatar-grid img {
+  width: 100%;
+  display: block;
+}
+.avatar-grid .selected {
+  border-color: #9a3f9d;
+  background: #cfa4d7;
+  box-shadow: 0 0 10px #a755b3;
+}
+#avatar-picker p {
+  color: #715577;
+}
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateX(-45px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes partner-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes jacket-in {
+  from {
+    opacity: 0.5;
+    transform: rotate(-7deg) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+#home .partner {
+  height: 155%;
+  max-width: 95%;
+}
+.home-links {
+  top: 21%;
+}
+.home-links button {
+  clip-path: polygon(8% 0, 100% 0, 100% 18%, 92% 100%, 0 100%, 0 82%);
+}
+.home-links .world-entry {
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+#menu #start[hidden] {
+  display: none;
+}
+#home .world-entry:before {
+  inset: 15% !important;
+  border: 3px solid white !important;
+}
+#home .home-links button:focus-visible,
+#avatar:focus-visible {
+  outline: 3px solid #edb7ff;
+  filter: brightness(1.3);
+}
+.resource-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 2vw;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: #231c2d;
+}
+.resource-button:hover {
+  background: #d5c2e4;
+}
+.resource-button span {
+  font-size: inherit !important;
+}
+#resource-info {
+  padding: 0;
+  width: 45vw;
+  min-width: 340px;
+  border: 3px solid white;
+  background: linear-gradient(115deg, #393047f5, #665572f5);
+  color: white;
+  box-shadow: 0 6px 15px #0008;
+  text-align: center;
+}
+#resource-info::backdrop {
+  background: #0005;
+}
+#resource-info h2 {
+  margin: 0;
+  padding: 16px;
+  font-size: clamp(22px, 2vw, 36px);
+  font-weight: bold;
+}
+#resource-info p {
+  margin: 0;
+  padding: 10px;
+  background: #ffffffe0;
+  color: #15111b;
+  line-height: 1.8;
+  font-size: clamp(18px, 1.6vw, 30px);
+}
+#resource-info button {
+  width: 100%;
+  border: 0;
+  color: white;
+  font-size: clamp(22px, 2vw, 36px);
+  padding: 10px;
+}
+
+/* 背景选择器与搭档列表的基础布局。搭档弹窗最终样式见 partners.css。 */
+#scenery-toggle {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 0;
+  width: 42px;
+  height: 42px;
+  background: #e7f0f9;
+  color: #283b51;
+  border: 2px solid #a3bccf;
+  transform: rotate(45deg);
+  font-size: 28px;
+  z-index: 4;
+}
+#scenery-picker {
+  position: absolute;
+  inset: 0;
+  background: #080b17aa;
+  z-index: 5;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.3s,
+    visibility 0.3s;
+}
+#scenery-picker.open {
+  opacity: 1;
+  visibility: visible;
+}
+.scenery-heading {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  padding: 8px 3%;
+  background: #e8e8ed;
+  color: #302b3b;
+  font-size: 22px;
+}
+.scenery-heading button {
+  float: right;
+  padding: 0 20px;
+  color: #33283e;
+}
+.scenery-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 12%;
+  display: flex;
+  gap: 3vw;
+  overflow-x: auto;
+  padding: 45px 4%;
+  transform: translateY(180px);
+  transition: transform 0.4s ease-out;
+}
+.open .scenery-list {
+  transform: translateY(0);
+}
+.scenery-list button {
+  flex: 0 0 15vw;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: white;
+}
+.scenery-list img {
+  width: 11vw;
+  height: 11vw;
+  object-fit: cover;
+  transform: rotate(45deg);
+  border: 3px solid #e4e5ed;
+  box-shadow: 0 0 12px #000;
+}
+.scenery-list span {
+  display: block;
+  position: relative;
+  margin-top: 24px;
+  font-size: 20px;
+  text-shadow: 0 2px 4px #000;
+}
+.scenery-list .selected img {
+  border-color: #8eeaff;
+  box-shadow: 0 0 25px #67d6ff;
+}
+#avatar-picker {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  background: #141725bb;
+  border: 0;
+  padding: 5vh 4vw;
+  overflow: hidden;
+  color: white;
+}
+#avatar-picker::backdrop {
+  backdrop-filter: none;
+  background: #0003;
+}
+#avatar-picker .picker-heading {
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  top: 2%;
+  z-index: 2;
+}
+#avatar-picker .picker-heading button {
+  color: white;
+}
+#avatar-picker p {
+  position: absolute;
+  bottom: 2%;
+  left: 15%;
+  color: white;
+}
+#partner-preview {
+  position: absolute;
+  height: 120%;
+  width: 70%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.avatar-grid {
+  position: absolute;
+  right: 3%;
+  top: 12%;
+  bottom: 3%;
+  width: 18%;
+  overflow: auto;
+  grid-template-columns: repeat(2, 1fr);
+  padding: 10px;
+}
+.avatar-grid button {
+  background: #29223bc9;
+  align-self: start;
+}
+.avatar-grid img {
+  aspect-ratio: 1;
+  object-fit: contain;
+}
+.update-card {
+  cursor: pointer;
+}
+/* 坐标按 1920 × 890 的设计稿等比换算。 */
+#home .home-links {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+.home-links button {
+  height: 11.7%;
+  width: 22.5%;
+  font-size: 3.25vw;
+  background-size: cover;
+}
+.home-links #openlibrary {
+  left: 23.4%;
+  top: 19%;
+}
+.home-links button:nth-child(2) {
+  left: 19.8%;
+  top: 33.3%;
+}
+.home-links button:nth-child(3) {
+  left: 16.2%;
+  top: 47.6%;
+  width: 26%;
+}
+.home-links .globe-entry {
+  left: 19.2%;
+  top: 62%;
+  width: 13%;
+}
+.home-links #homeoptions {
+  left: 31.8%;
+  top: 62%;
+  width: 13.7%;
+}
+.home-links .world-entry {
+  left: 38.4%;
+  top: 28%;
+  width: 16.6%;
+  height: 38%;
+  background-image:
+    linear-gradient(#39334d11, #11162666), url('../assets/img/1080/bg_select_dark.jpg');
+}
+.world-entry span {
+  font-size: 3.5vw;
+}
+.home-links button:before {
+  border: 3px solid white;
+  border-bottom-width: 8px;
+}
+.home-links button:hover {
+  translate: 3px 0;
+}
+.avatar-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3vh;
+  width: 15%;
+  right: 5%;
+  top: 3%;
+  bottom: 0;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  mask-image: linear-gradient(transparent, #000 5%, #000 95%, transparent);
+}
+.avatar-grid button {
+  flex: none;
+  width: 9vw;
+  height: 17vh;
+  margin: auto;
+  background: transparent;
+  border: 0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+}
+.avatar-grid img {
+  height: 100%;
+  object-fit: contain;
+}
+.avatar-grid button.selected {
+  background: #a6d9ef;
+  filter: drop-shadow(0 0 8px white);
+}
+#partner-preview {
+  height: 120%;
+  width: 65%;
+}

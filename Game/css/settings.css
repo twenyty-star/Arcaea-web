@@ -1,0 +1,185 @@
+/* 设置弹窗｜选项与分页逻辑见 settings.js。 */
+#game-settings {
+  width: min(82vh, 90vw);
+  aspect-ratio: 728/572;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #30273a;
+  text-align: center;
+  font:
+    2.55vh Exo,
+    'Microsoft Yahei',
+    sans-serif;
+  overflow: visible;
+  filter: drop-shadow(0 1vh 1vh #17102188);
+}
+#game-settings[open] {
+  display: grid;
+  grid-template-rows: 10% 11% 79%;
+}
+#game-settings::backdrop {
+  background: #120e1e59;
+}
+#game-settings button {
+  border: 0;
+  padding: 0;
+  background-color: transparent;
+  color: inherit;
+  font: inherit;
+}
+.settings-title,
+#game-settings nav,
+#game-settings nav > * {
+  display: grid;
+  place-items: center;
+  color: white;
+}
+.settings-title {
+  background: url('../assets/img/dialog_v2/top.png') center/100% 100%;
+}
+#game-settings nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  background: url('../assets/img/dialog_v2/Tab_background.png') center/100% 100%;
+}
+#game-settings nav > * {
+  height: 100%;
+  width: 100%;
+  font-weight: 400;
+}
+#game-settings nav button[aria-pressed="true"] {
+  background: url('../assets/img/dialog_v2/Selected-tab_threeup.png') center/100% 100%;
+}
+#game-settings section {
+  position: relative;
+  background: url('../assets/img/dialog_v2/bottom.png') center/100% 100%;
+}
+.markers {
+  font-size: 1.5vh;
+  color: #603d69;
+  padding-top: 1vh;
+}
+.options-grid {
+  position: absolute;
+  inset: 12% 0 39%;
+  display: flex;
+  justify-content: space-around;
+}
+.options-grid article {
+  width: 33.33%;
+  display: grid;
+  grid-template-rows: 38% 40% 22%;
+  align-items: start;
+}
+.options-grid article > div {
+  font-size: 2.25vh;
+  padding: 0 0.8vh;
+  line-height: 1.55;
+}
+.options-grid label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1vh;
+}
+.options-grid output {
+  min-width: 7vh;
+}
+.options-grid label button:empty {
+  width: 7vh;
+  height: 5vh;
+  background: url('../assets/img/dialog_v2/arrow-remove-L.png') center/contain no-repeat;
+}
+.options-grid label button:empty:last-child {
+  background-image: url('../assets/img/dialog_v2/arrow-add-R.png');
+}
+.page-controls {
+  position: absolute;
+  bottom: 7%;
+  width: 100%;
+  height: 13%;
+  display: flex;
+  justify-content: space-between;
+}
+#game-settings .page-controls button {
+  width: 21%;
+  color: white;
+  background: url('../assets/img/dialog_v2/L active.png') center/100% 100%;
+}
+#game-settings .page-controls button:last-child {
+  background-image: url('../assets/img/dialog_v2/R active.png');
+}
+.page-controls button:disabled {
+  opacity: 0.35;
+}
+#game-settings .settings-done {
+  position: absolute;
+  bottom: 4%;
+  left: 30%;
+  width: 40%;
+  height: 12%;
+  color: white;
+  background: url('../assets/img/dialog_v2/Button-single.png') center/100% 100%;
+}
+
+/* 键位页按弹窗宽度缩放。上方八个位置与下方三排字母键共用一套高亮。 */
+#game-settings .key-editor {
+  position: absolute;
+  inset: 3% 4% 19%;
+  container-type: inline-size;
+  display: grid;
+  grid-template-rows: 28% 54% 18%;
+  align-items: center;
+}
+.key-slots, .key-board > div {
+  display: flex;
+  justify-content: center;
+  gap: 1.45cqw;
+}
+.key-board {
+  display: grid;
+  gap: 1.1cqw;
+}
+#game-settings .key-board button,
+.key-slots b {
+  display: grid;
+  place-items: center;
+  height: 7.2cqw;
+  width: 7.8cqw;
+  border: 1px solid #846e92;
+  border-radius: 0.85cqw;
+  background: linear-gradient(#fff9, #ebe6f2bd);
+  font: 600 3.9cqw/1 Exo, sans-serif;
+  box-shadow: 0 0.35cqw 0 #604c773d;
+}
+.key-slots small {
+  display: block;
+  margin-top: 0.6cqw;
+  font-size: 2.6cqw;
+  line-height: 1.1;
+}
+.key-slots b, #game-settings .key-board .used {
+  color: white;
+  background: linear-gradient(135deg, #896993, #523a64);
+}
+#game-settings .key-board button:hover, #game-settings .key-board .target,
+.key-slots [aria-pressed="true"] b, .key-slots button:hover b {
+  background: linear-gradient(125deg, #ba72b8, #643887);
+  box-shadow: 0 0 1.6cqw #b752c6, inset 0 0 0 0.25cqw white;
+  color: white;
+}
+.key-editor output {
+  font-size: 2.85cqw;
+}
+#game-settings .key-reset {
+  position: absolute;
+  right: 1%;
+  bottom: -16%;
+  width: 20%;
+  height: 14%;
+  background: #594168;
+  clip-path: polygon(12% 0, 100% 0, 100% 100%, 12% 100%, 0 50%);
+  color: white;
+  font-size: 2.85cqw;
+}

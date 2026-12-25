@@ -1,0 +1,27 @@
+{
+  "player": {
+    "fragments": 0,
+    "memory": 0,
+    "score": 0,
+    "potential": 0,
+    "bestRatings": {},
+    "recentRatings": []
+  },
+  "avatar": "0",
+  "hiddenAvatars": [
+    "1l",
+    "79",
+    "80",
+    "unknown"
+  ],
+  "options": {
+    "timing": false,
+    "speed": 5.5,
+    "skill": true,
+    "autoplay": false,
+    "arcSky": true,
+    "volume": 100,
+    "hitVolume": 45,
+    "offset": 0
+  }
+}
