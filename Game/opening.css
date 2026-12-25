@@ -1,0 +1,301 @@
+/* 开场分为序幕和标题两个阶段，状态类由 opening.js 切换。 */
+#opening-screen[open] {
+  visibility: visible;
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: #302848;
+  color: white;
+  isolation: isolate;
+  transition: none;
+  transform: none;
+  opacity: 1;
+}
+#opening-screen::backdrop {
+  background: #302848;
+}
+#opening-screen.waiting-for-audio :is(.sky, .emblem, .wreath, .verse, .verse img) {
+  animation-play-state: paused !important;
+}
+#opening-screen img {
+  display: block;
+  pointer-events: none;
+}
+#opening-screen button {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  transform: none;
+  touch-action: manipulation;
+  transition: none;
+}
+#opening-screen.needs-gesture :is(.emblem, .wreath) {
+  opacity: 1 !important;
+}
+#opening-screen.needs-gesture button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1em;
+  padding-top: 68dvh;
+  background: linear-gradient(transparent 55%, #1a14369e);
+  font:
+    500 clamp(15px, 2.35dvh, 24px) 'Microsoft Yahei',
+    sans-serif;
+  letter-spacing: 0.18em;
+  text-shadow: 0 1px 6px #171229;
+  color: #fff;
+}
+#opening-screen.needs-gesture button::before,
+#opening-screen.needs-gesture button::after {
+  content: '';
+  width: min(14vw, 150px);
+  height: 1px;
+  background: linear-gradient(to right, transparent, #fff);
+}
+#opening-screen.needs-gesture button::after {
+  transform: scaleX(-1);
+}
+
+/* 序幕天空动画结束时进入标题。 */
+#opening-screen .sky {
+  position: absolute;
+  left: 50%;
+  bottom: -4.6%;
+  width: max(100vw, 177.78dvh);
+  transform: translateX(-50%);
+  filter: brightness(1.11);
+}
+#opening-screen:not(.title-ready) .sky {
+  animation: sky-pan 17s cubic-bezier(0.36, 0.05, 0.64, 1) both;
+}
+@keyframes sky-pan {
+  from {
+    transform: translate(-50%, calc(100% - 104.6dvh)) scale(1.07);
+    transform-origin: 50% 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+  }
+}
+#opening-screen .emblem,
+#opening-screen .wreath {
+  animation: opening-mark 5.2s both;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 55dvh;
+  transform: translate(-50%, -50%);
+}
+#opening-screen .emblem {
+  width: 23dvh;
+  top: 49%;
+}
+#opening-screen .verse {
+  position: absolute;
+  left: 21%;
+  top: 30%;
+  width: 71%;
+  display: grid;
+  gap: 1dvh;
+  animation: opening-out 2s 14.8s forwards;
+}
+#opening-screen .verse img {
+  height: 11dvh;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left;
+  animation: opening-in 2.4s 4.8s both;
+}
+#opening-screen .verse img:nth-child(2) {
+  animation-delay: 8s;
+}
+#opening-screen .verse img:nth-child(3) {
+  animation-delay: 11.2s;
+}
+@keyframes opening-mark {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  22%,
+  62% {
+    opacity: 1;
+  }
+}
+@keyframes opening-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes opening-out {
+  to {
+    opacity: 0;
+  }
+}
+
+/* 只显示当前阶段的美术，两个阶段共用同一个弹窗。 */
+#opening-screen.title-ready .prologue,
+#opening-screen:not(.title-ready) .title-scene {
+  display: none;
+}
+#opening-screen .title-scene {
+  position: absolute;
+  inset: 0;
+  --unit: min(1vw, 1.77778dvh);
+}
+#opening-screen .glass {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: brightness(1.35) drop-shadow(0 0 0.4dvh #d9ecff);
+  animation: glass-float 7s ease-in-out infinite alternate;
+}
+#opening-screen .cast {
+  position: absolute;
+  top: 3%;
+  left: 50%;
+  width: calc(87 * var(--unit));
+  transform: translateX(-62.7%);
+  animation: cast-float 3.7s ease-in-out infinite alternate;
+}
+#opening-screen .cast-t {
+  transform: translateX(-44%);
+}
+#opening-screen .wordmark {
+  position: absolute;
+  width: calc(73.7 * var(--unit));
+  left: 50%;
+  bottom: -1.1%;
+  transform: translateX(-50%);
+}
+#opening-screen .wordmark img {
+  width: 100%;
+}
+#opening-screen .wordmark::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 30% 6% 33%;
+  background: linear-gradient(90deg, transparent, #fff 30% 70%, transparent);
+  animation: title-light 4.6s ease-in-out infinite;
+}
+#opening-screen .glow {
+  position: absolute;
+  inset: 0;
+  animation: title-glow 4.6s ease-in-out infinite;
+}
+#opening-screen .studio {
+  position: absolute;
+  width: calc(10.5 * var(--unit));
+  bottom: 0.9%;
+  right: 1.4%;
+}
+#opening-screen .version {
+  position: absolute;
+  bottom: 1.15%;
+  left: 1%;
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: end;
+  text-align: center;
+  font:
+    calc(1.78 * var(--unit)) / 1 Score,
+    sans-serif;
+  text-shadow:
+    0.05em 0.12em 0.04em #241e3c,
+    0 0 0.13em #423655;
+  gap: calc(0.65 * var(--unit));
+  white-space: nowrap;
+}
+#opening-screen .version img {
+  width: calc(3.8 * var(--unit));
+}
+#opening-screen .version span:last-child {
+  grid-column: 1/-1;
+  text-align: left;
+}
+#opening-screen.reveal .title-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: white;
+  animation: opening-out 0.88s ease-out both;
+}
+#opening-screen.reveal .wordmark {
+  animation: opening-in 1.45s ease-out both;
+}
+@keyframes cast-float {
+  from {
+    translate: 0 0.92dvh;
+  }
+  to {
+    translate: 0 -0.92dvh;
+  }
+}
+@keyframes glass-float {
+  from {
+    transform: scale(1.14) translateY(-0.8%);
+    opacity: 0.88;
+  }
+  to {
+    transform: scale(1.17) translateY(0.8%);
+    opacity: 1;
+  }
+}
+@keyframes title-light {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  48% {
+    opacity: 1;
+  }
+}
+@keyframes title-glow {
+  0%,
+  100% {
+    opacity: 0.04;
+  }
+  48% {
+    opacity: 1;
+    filter: brightness(1.22) drop-shadow(0 0 0.55dvh #f6edff);
+  }
+}
+
+/* 主页立绘的呼吸动画。基础位置由 style.css 决定。 */
+#home:not([hidden]) .partner {
+  animation: partner-breathe 4s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+@media (prefers-reduced-motion: reduce) {
+  #opening-screen .sky {
+    transform: translateX(-50%) !important;
+  }
+  #opening-screen .title-scene *,
+  #opening-screen .wordmark::before,
+  #home:not([hidden]) .partner {
+    animation: none;
+  }
+  #opening-screen .glow {
+    display: none;
+  }
+}

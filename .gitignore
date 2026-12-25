@@ -1,0 +1,12 @@
+# 编辑器自动生成的导入记录和缓存不参与网页运行。
+*.import
+.godot/
+# 排除本地环境、系统文件和临时密钥。
+venv/
+node_modules/
+.env
+.env.*
+*.key
+*.pem
+Thumbs.db
+.DS_Store

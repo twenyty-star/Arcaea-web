@@ -1,0 +1,318 @@
+﻿/* 搭档选择弹窗。主页上的立绘定位见 style.css 中的 #home .partner。 */
+#avatar-picker {
+  box-sizing: border-box;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(90deg, #101018ee, #17131bcc 48%, #302b32bf);
+  color: white;
+  box-shadow: none;
+}
+#close-avatar,
+#partner-search,
+.partner-name,
+.partner-skill {
+  position: absolute;
+  z-index: 2;
+}
+#close-avatar {
+  top: 5%;
+  left: 3%;
+  width: 4vw;
+  height: 8vh;
+  border: 0;
+  background: transparent url(assets/layouts/character/v2.1/close-s.png) center/contain
+    no-repeat;
+}
+#partner-search {
+  top: 6%;
+  left: 10%;
+  width: 20%;
+  height: 6vh;
+  border: 0;
+  background: transparent url(assets/layouts/character/v2.1/search-bar.png) center/100% 100%
+    no-repeat;
+  color: white;
+  text-align: center;
+  font: inherit;
+}
+
+/* 头像按两行五格交错排列，搜索后由 menu.js 重新计算每个可见头像的行列。 */
+#avatar-picker .avatar-grid {
+  --tile: min(10.6vw, 22vh);
+  display: grid;
+  left: 7%;
+  right: auto;
+  top: 16%;
+  bottom: 0;
+  width: calc(var(--tile) * 3);
+  grid-template-columns: repeat(6, calc(var(--tile) / 2));
+  grid-auto-rows: calc(var(--tile) * 0.51);
+  gap: 0;
+  padding: 2vh 0 calc(var(--tile) / 2);
+  align-content: start;
+  scrollbar-width: none;
+  scroll-behavior: auto;
+  cursor: grab;
+  mask-image: linear-gradient(transparent, #000 5%, #000 96%, transparent);
+}
+.avatar-grid:active {
+  cursor: grabbing;
+}
+.avatar-grid::-webkit-scrollbar {
+  display: none;
+}
+#avatar-picker .avatar-grid button {
+  width: 100%;
+  height: var(--tile);
+  padding: 0;
+  border: none;
+  background: #b7a8bd;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  position: relative;
+  cursor: inherit;
+  opacity: 0.77;
+}
+#avatar-picker .avatar-grid button.selected {
+  opacity: 1;
+  background: #c8eeff;
+}
+.avatar-grid button:after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url(assets/layouts/character/v2.1/partner-border.png) center/contain no-repeat;
+}
+.avatar-grid button.selected:after {
+  background-image: url(assets/layouts/character/v2.1/partner-border-sel.png);
+}
+#avatar-picker .avatar-grid img {
+  width: 96%;
+  height: 96%;
+  object-fit: cover;
+  margin: 2%;
+  clip-path: inherit;
+}
+#avatar-picker #partner-preview {
+  left: 37%;
+  bottom: auto;
+  top: 3%;
+  width: 67%;
+  height: 155%;
+  object-fit: contain;
+  object-position: center top;
+}
+
+/* 右侧搭档资料、技能说明与预览立绘。 */
+.partner-name {
+  right: 0;
+  top: 6%;
+  min-width: 22%;
+  padding: 1vh 3vw;
+  text-align: right;
+  background: url(assets/layouts/character/v2.1/name-backing.png) center/100% 100% no-repeat;
+  text-shadow: 0 1px 4px black;
+}
+.partner-name strong,
+.partner-name small,
+.partner-skill small {
+  display: block;
+}
+.partner-name strong {
+  font-size: 4.9vh;
+}
+.partner-name small {
+  font-size: 1.9vh;
+}
+.partner-skill {
+  left: 50%;
+  bottom: 3%;
+  width: 36%;
+  min-height: 16%;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  gap: 1.3vh;
+  text-align: center;
+  padding: 2vh 3vw;
+  background: url(assets/layouts/character/v2.1/skill-container.png) center/100% 100% no-repeat;
+  color: white;
+  text-shadow: 0 1px 4px #000;
+  font-size: 2.2vh;
+}
+.partner-skill small {
+  font-size: 1.7vh;
+}
+#avatar-picker #partner-preview {
+  left: 36%;
+  width: 83%;
+  height: 186%;
+  top: 1%;
+}
+#close-avatar {
+  box-shadow: none;
+  border-radius: 0;
+  outline-offset: 4px;
+}
+#partner-search::placeholder {
+  color: #ddd;
+}
+
+/* ==============================
+   搭档选择界面 · 独立立绘位置(左移减小left,上移减小top)
+   ============================== */
+/* 光 · ID 55 */
+#avatar-picker #partner-preview[data-partner='55'] {
+  left: 36%;
+  top: -17%;
+}
+/* 光 & 对立 · ID 92 */
+#avatar-picker #partner-preview[data-partner='92'] {
+  left: 36%;
+  top: -20%;
+}
+/* 奈美 · ID 68 */
+#avatar-picker #partner-preview[data-partner='68'] {
+  left: 36%;
+  top: -20%;
+}
+/* 奈美 & 希依 · ID 88 */
+#avatar-picker #partner-preview[data-partner='88'] {
+  left: 36%;
+  top: -17%;
+}
+/* 洞烛 · ID 98 */
+#avatar-picker #partner-preview[data-partner='98'] {
+  left: 32%;
+  top: -10%;
+}
+/* ==============================
+   赛润妮·雪儿 & 哀寂 · 搭档选择界面
+   ============================== */
+
+/* 光 & 赛润妮·雪儿 · ID 85 */
+#avatar-picker #partner-preview[data-partner='85'] {
+  left: 40%;
+  top: -10%;
+}
+
+/* 赛润妮·雪儿 · ID 82 */
+#avatar-picker #partner-preview[data-partner='82'] {
+  left: 36%;
+  top: -15%;
+}
+
+/* 赛润妮·雪儿 · 觉醒版 */
+#avatar-picker #partner-preview[data-partner='82u'] {
+  left: 36%;
+  top: -20%;
+}
+
+/* 哀寂 · ID 78 */
+#avatar-picker #partner-preview[data-partner='78'] {
+  left: 36%;
+  top: -14%;
+}
+/*================================================================ 
+   对立 依莉丝搭档选择界面 · 向左减小 left，向上减小 top 
+==============================================================*/
+
+/* 对立 · ID 1 */
+#avatar-picker #partner-preview[data-partner='1'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · 觉醒版 · ID 1u */
+#avatar-picker #partner-preview[data-partner='1u'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 1o */
+#avatar-picker #partner-preview[data-partner='1o'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 6 */
+#avatar-picker #partner-preview[data-partner='6'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 7 */
+#avatar-picker #partner-preview[data-partner='7'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 17 */
+#avatar-picker #partner-preview[data-partner='17'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 32 */
+#avatar-picker #partner-preview[data-partner='32'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 对立 · ID 35 */
+#avatar-picker #partner-preview[data-partner='35'] {
+  left: 36%;
+  top: -20%;
+}
+
+/* 对立 · ID 52 */
+#avatar-picker #partner-preview[data-partner='52'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 依莉丝 · ID 10 */
+#avatar-picker #partner-preview[data-partner='10'] {
+  left: 36%;
+  top: -2%;
+}
+
+/* 依莉丝 · 觉醒版 · ID 10u */
+#avatar-picker #partner-preview[data-partner='10u'] {
+  left: 36%;
+  top: -13%;
+}
+
+/* 依莉丝 · ID 37 */
+#avatar-picker #partner-preview[data-partner='37'] {
+  left: 36%;
+  top: 1%;
+}
+
+/* 依莉丝 & Ivy · ID 69 */
+#avatar-picker #partner-preview[data-partner='69'] {
+  left: 36%;
+  top: -16%;
+}
+
+/* 依莉丝 · ID 100 */
+#avatar-picker #partner-preview[data-partner='100'] {
+  left: 36%;
+  top: 1%;
+}
+/* 对立 & 菲尔 · ID 87 */
+#avatar-picker #partner-preview[data-partner='87'] {
+  left: 30%;
+  top: -11%;
+}
+
+/* 摩耶 · 觉醒版 */
+#avatar-picker #partner-preview[data-partner='71u'] {
+  left: 20%;
+  top: -20%;
+}
+/* 白姬 · 第一形态 · ID 96 */
+#avatar-picker #partner-preview[data-partner='96'] {
+  left: 36%;
+  top: -10%;
+}
